@@ -1,0 +1,178 @@
+Compiling 63 files with Solc 0.8.24
+Solc 0.8.24 finished in 43.07s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> test/GeometricSealCrossLayer.t.sol:21:5:
+   |
+21 |     function test_rust_fixture_verifies_on_chain() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+   --> test/VerigroundTest.t.sol:122:5:
+    |
+122 |     function _midCert(address agent, uint64 nonce, bytes32 prev, bytes32 next)
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/ParametricGuard.t.sol:44:5:
+   |
+44 |     function test_valid_certificate_recovers_the_signer() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2072): Unused local variable.
+   --> test/GeometricSeal.t.sol:126:10:
+    |
+126 |         (uint64[] memory salts, int256[8][] memory vectors) = sealGreedy(leaves, 0);
+    |          ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/GeometricSeal.t.sol:137:9:
+    |
+137 |         int256[8] memory centroid;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/CrossLayerLocks.t.sol:270:5:
+    |
+270 |     function test_cap_bound_64_leaf_rust_fixture_verifies() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/CrossLayerLocks.t.sol:284:5:
+    |
+284 |     function test_single_and_odd_leaf_fixtures_verify() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/GeometricSeal.t.sol:98:5:
+   |
+98 |     function test_seal_verifies_and_is_rigid() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/GeometricSeal.t.sol:124:5:
+    |
+124 |     function test_separation_holds_after_embedding() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/GeometricSeal.t.sol:142:5:
+    |
+142 |     function test_map_direction_is_deterministic() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 1 test for test/GeometricSealCrossLayer.t.sol:GeometricSealCrossLayerTest
+[PASS] test_rust_fixture_verifies_on_chain() (gas: 999665)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.26ms (911.55µs CPU time)
+
+Ran 9 tests for test/AgentCDSMarket.t.sol:AgentCDSMarketTest
+[PASS] test_breach_pays_the_buyer_from_sellers_collateral() (gas: 644915)
+[PASS] test_certificate_must_match_the_protected_agent() (gas: 367614)
+[PASS] test_expired_term_cannot_trigger_but_settles_to_seller() (gas: 515721)
+[PASS] test_full_collateral_and_premium_escrowed() (gas: 355825)
+[PASS] test_no_breach_when_slack_above_strike() (gas: 369944)
+[PASS] test_open_protection_is_not_yet_active() (gas: 271731)
+[PASS] test_stale_certificates_cannot_pay_twice() (gas: 1164697)
+[PASS] test_unauthorized_certificate_signer_reverts() (gas: 358117)
+[PASS] test_unknown_protection_reverts() (gas: 11864)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 3.40ms (2.17ms CPU time)
+
+Ran 13 tests for test/AuditPoC.t.sol:AuditPoCTest
+[PASS] test_POC_A01_unboundedAmountInDrainsAgentAllowance() (gas: 337421)
+[PASS] test_POC_A02_instantMaturityGriefSeizesCollateral() (gas: 498133)
+[PASS] test_POC_A03_maxMaturityEvasion() (gas: 498213)
+[PASS] test_POC_A04_secondDrawExtendsDueAt() (gas: 809375)
+[PASS] test_POC_A05_hookTokenReentersRepay() (gas: 2991906)
+[PASS] test_POC_A06_feeOnTransferTokenLocksRedemption() (gas: 1941485)
+[PASS] test_POC_A07_tvlDonationSkewsPayoutCaps() (gas: 136494)
+[PASS] test_POC_A08_registerSignerEpochRegression() (gas: 97056)
+[PASS] test_POC_A09_sameTokenWashBatchIsRefused() (gas: 298581)
+[PASS] test_POC_A10_zeroAmountLegBatchIsRefused() (gas: 1002611)
+[PASS] test_POC_A11_blacklistedBuyerCannotBrickBreachPayout() (gas: 2405128)
+[PASS] test_POC_A12_setGuardZeroAddressIsRefused() (gas: 1247748)
+[PASS] test_POC_A13_riskCapsAreTimelocked() (gas: 194461)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 4.16ms (3.20ms CPU time)
+
+Ran 2 tests for test/Clearinghouse.t.sol:ClearinghouseTest
+[PASS] test_batch_replay_reverts_after_full_flow() (gas: 400412)
+[PASS] test_full_clearinghouse_flow() (gas: 1516962)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.87ms (1.63ms CPU time)
+
+Ran 9 tests for test/NettingBatch.t.sol:NettingBatchTest
+[PASS] test_agent_mismatch_between_cert_and_batch_is_refused() (gas: 164217)
+[PASS] test_replay_of_the_same_batch_is_refused() (gas: 466345)
+[PASS] test_self_netting_is_refused() (gas: 147702)
+[PASS] test_sequential_batches_chain_cleanly() (gas: 602477)
+[PASS] test_settle_happy_path_moves_funds_and_advances_chains() (gas: 543216)
+[PASS] test_stale_agent_chain_is_refused() (gas: 172922)
+[PASS] test_state_root_binding_is_enforced() (gas: 169441)
+[PASS] test_tampered_intent_digest_is_refused() (gas: 155315)
+[PASS] test_unauthorized_batch_signer_is_refused() (gas: 135531)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 10.17ms (8.80ms CPU time)
+
+Ran 12 tests for test/ParametricGuard.t.sol:ParametricGuardTest
+[PASS] test_certificate_replay_is_refused_by_chain_advance() (gas: 238257)
+[PASS] test_expired_certificate_reverts() (gas: 32073)
+[PASS] test_fee_curve_endpoints_and_midpoints() (gas: 65520798)
+[PASS] test_frozen_signer_is_rejected() (gas: 109312)
+[PASS] test_non_guardian_cannot_govern() (gas: 72357)
+[PASS] test_pause_blocks_settlement() (gas: 82905)
+[PASS] test_tampered_certificate_reverts() (gas: 26761)
+[PASS] test_valid_certificate_recovers_the_signer() (gas: 39320)
+[PASS] test_verifyAndSettle_advances_the_chain_and_charges_fee() (gas: 294086)
+[PASS] test_verifyAndSettle_rejects_broken_chain() (gas: 127622)
+[PASS] test_wrong_epoch_certificate_is_invalid() (gas: 33382)
+[PASS] test_zero_volume_settlement_charges_nothing() (gas: 122058)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 27.38ms (26.50ms CPU time)
+
+Ran 11 tests for test/PrimeCreditVault.t.sol:PrimeCreditVaultTest
+[PASS] test_collateral_withdrawal_is_locked_by_debt() (gas: 404283)
+[PASS] test_default_reaches_senior_when_juniors_are_drained() (gas: 519073)
+[PASS] test_default_waterfall_junior_absorbs_first_then_self_freeze() (gas: 528888)
+[PASS] test_draw_above_certificate_leverage_is_refused() (gas: 81403)
+[PASS] test_draw_above_hard_ceiling_is_refused_even_with_bad_cert() (gas: 69946)
+[PASS] test_draw_above_one_percent_of_tvl_is_refused() (gas: 280906)
+[PASS] test_liquidation_before_maturity_is_refused() (gas: 331936)
+[PASS] test_prime_credit_draw_bounded_by_certificate_leverage() (gas: 329498)
+[PASS] test_repay_applies_fee_first_to_juniors() (gas: 459656)
+[PASS] test_rolling_payout_cap_is_enforced() (gas: 889661)
+[PASS] test_tranche_deposits_and_pro_rata_redemptions() (gas: 362478)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 3.65ms (2.62ms CPU time)
+
+Ran 8 tests for test/UnderwriterKeyManager.t.sol:UnderwriterKeyManagerTest
+[PASS] test_guardian_unfreeze_resets_the_window() (gas: 156544)
+[PASS] test_only_guardian_may_register() (gas: 34870)
+[PASS] test_payout_window_rolls() (gas: 131264)
+[PASS] test_record_payout_requires_settlement_role() (gas: 36440)
+[PASS] test_register_signer_sets_epoch_and_role() (gas: 140179)
+[PASS] test_roles_wired() (gas: 55243)
+[PASS] test_rotation_revokes_old_and_bumps_epoch() (gas: 132845)
+[PASS] test_self_freeze_on_abnormal_rolling_payouts() (gas: 169647)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 1.39ms (563.36µs CPU time)
+
+Ran 5 tests for test/GeometricSeal.t.sol:GeometricSealTest
+[PASS] test_anchor_requires_sealer_role_and_validity() (gas: 1490170)
+[PASS] test_cap_bound_is_enforced() (gas: 46828)
+[PASS] test_map_direction_is_deterministic() (gas: 121942)
+[PASS] test_seal_verifies_and_is_rigid() (gas: 1954453)
+[PASS] test_separation_holds_after_embedding() (gas: 1706351)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 4.07ms (3.92ms CPU time)
+
+Ran 9 tests for test/CrossLayerLocks.t.sol:CrossLayerLocksTest
+[PASS] test_cap_bound_64_leaf_rust_fixture_verifies() (gas: 34730964)
+[PASS] test_certificate_replay_across_chains_fails() (gas: 57322)
+[PASS] test_certificate_replay_across_guards_fails() (gas: 3351592)
+[PASS] test_deadline_zero_certificate_is_born_expired() (gas: 31425)
+[PASS] test_gas_at_64_directions_is_bounded() (gas: 52788957)
+Logs:
+  seal verifySeal gas @ n=64: 17502054
+  seal anchorSeal gas @ n=64: 17618845
+
+[PASS] test_guardian_transfer_expires() (gas: 117471)
+[PASS] test_high_s_signature_malleability_is_rejected() (gas: 42646)
+[PASS] test_single_and_odd_leaf_fixtures_verify() (gas: 191641)
+[PASS] test_two_step_guardian_transfer() (gas: 247649)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 66.15ms (65.78ms CPU time)
+
+Ran 10 test suites in 78.08ms (124.50ms CPU time): 79 tests passed, 0 failed, 0 skipped (79 total tests)

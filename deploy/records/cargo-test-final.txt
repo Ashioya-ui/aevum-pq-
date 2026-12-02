@@ -1,0 +1,59 @@
+
+running 32 tests
+test attestation::tests::compliance_leaf_is_deterministic_and_private ... ok
+test attestation::tests::single_leaf_root_matches_merkle_root ... ok
+test kernel::tests::accepts_genesis_and_chains_state_root ... ok
+test attestation::tests::ledger_root_and_proofs ... ok
+test kernel::tests::certified_trajectory_fills_window_then_refuses ... ok
+test kernel::tests::monotone_tau_required ... ok
+test kernel::tests::refuses_each_documented_reason ... ok
+test kernel::tests::verify_tx_never_panics_on_hostile_inputs ... ok
+test lorentz::tests::cone_slack_is_conservative_and_sorted ... ok
+test lorentz::tests::fee_curve_is_convex_decreasing_in_slack ... ok
+test lorentz::tests::floor_ceil_are_sign_correct ... ok
+test lorentz::tests::leverage_curve_is_monotone_increasing ... ok
+test lorentz::tests::overflow_refuses_instead_of_panicking ... ok
+test lorentz::tests::range_guards_refuse ... ok
+test lorentz::tests::reduction_and_halfspace_accept_genesis_chain ... ok
+test lorentz::tests::state_hash_is_deterministic_and_chained ... ok
+test lorentz::tests::zero_tau_is_refused_for_slack_bps ... ok
+test policy::tests::compile_validates_guards ... ok
+test policy::tests::fee_and_leverage_curves_match_derivation ... ok
+test kernel::tests::slow_bleed_drift_out_of_the_cone_is_refused ... ok
+test seal::tests::cap_bound_is_enforced ... ok
+test seal::tests::cross_layer_fixture_is_frozen ... ok
+test seal::tests::centroid_is_the_commitment_core ... ok
+test seal::tests::map_is_deterministic_and_unit_ish ... ok
+test seal::tests::seal_separates_and_verifies ... ok
+test seal::tests::tampering_any_digest_breaks_the_seal ... ok
+test signer::tests::batch_digest_is_deterministic ... ok
+test signer::tests::cert_digest_is_deterministic_and_domain_bound ... ok
+test signer::tests::keccak_helper_matches_two_step_update ... ok
+test signer::tests::sign_and_recover_roundtrip ... ok
+test signer::tests::with_domain_digests_match_recomputing_variants ... ok
+test seal::tests::large_histories_still_seal ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 12 tests
+test netting::tests::crossing_is_fee_inclusive ... ok
+test netting::tests::non_crossing_or_same_direction_intents_do_not_match ... ok
+test netting::tests::refused_intents_never_enter_the_buffer ... ok
+test netting::tests::opposing_intents_net_with_12bps_spread ... ok
+test tests::auth_is_fail_closed ... ok
+test tests::state_snapshots_survive_restarts ... ok
+test tests::epoch_seal_and_cross_verification ... ok
+test tests::v02_constant_time_eq_covers_length_mismatch ... ok
+test tests::v02_corrupt_state_file_aborts_load ... ok
+test tests::v02_fail_closed_surface ... ok
+test tests::submit_net_refuse_and_audit_via_router ... ok
+test tests::v02_signer_key_file_mode_enforced ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

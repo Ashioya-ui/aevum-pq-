@@ -1,0 +1,713 @@
+No files changed, compilation skipped
+
+Ran 13 tests for test/AuditPoC.t.sol:AuditPoCTest
+[FAIL: next call did not revert as expected] test_POC_A01_unboundedAmountInDrainsAgentAllowance() (gas: 249591)
+Traces:
+  [249591] AuditPoCTest::test_POC_A01_unboundedAmountInDrainsAgentAllowance()
+    ├─ [53200] MockToken::mint(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 1000000000000000000000 [1e21])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], amount: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052])
+    │   └─ ← [Return]
+    ├─ [46288] MockToken::approve(ParametricGuard: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], spender: ParametricGuard: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::sign("<pk>", 0x62e041e27d11aaae2ee912d7ec946722e064d1899096258771c1c07c55b445a1) [staticcall]
+    │   └─ ← [Return] 28, 0xfb63d807a5d21e45c4b32cfcc38d39b1e378dd196c8ee6d888de2bf87f5ceb1f, 0x20cf0c36b30546cb209919336b73bd134c23d8524825503e18ae8570b8563c04
+    ├─ [0] VM::prank(attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e])
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(custom error 0xf4844814)
+    │   └─ ← [Return]
+    ├─ [126903] ParametricGuard::verifyAndSettle(ActionCertificate({ signerEpoch: 1, nonce: 0, deadline: 18446744073709551615 [1.844e19], refusalCode: 0, slackBps: 0, maxLeverageBps: 45156 [4.515e4], agentId: 0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052, prevStateHash: 0x0000000000000000000000000000000000000000000000000000000000000000, nextStateHash: 0x105ed2c9ece133136a7f6ae0d3c5e4bb2713b40115e9f0830b8b4dfa1d3e1a43, complianceLeaf: 0xb0a086aeb8e3c1ed6298f1b4d05d9d8713ac574086c95896f4a937da9c46021c }), 0xfb63d807a5d21e45c4b32cfcc38d39b1e378dd196c8ee6d888de2bf87f5ceb1f20cf0c36b30546cb209919336b73bd134c23d8524825503e18ae8570b8563c041c, 1000000000000000000000 [1e21])
+    │   ├─ [3000] PRECOMPILES::ecrecover(0x62e041e27d11aaae2ee912d7ec946722e064d1899096258771c1c07c55b445a1, 28, 113706933837206422722821389405792850671543940222430557980952677370395983932191, 14839832792720002347152553811417808948974289979170521087316202762468144331780) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [7300] UnderwriterKeyManager::isValidUnderwriter(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [31881] MockToken::transferFrom(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 0x0000000000000000000000000000000000000FEE, 2500000000000000000 [2.5e18])
+    │   │   ├─ emit Transfer(from: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], to: 0x0000000000000000000000000000000000000FEE, amount: 2500000000000000000 [2.5e18])
+    │   │   └─ ← [Return] true
+    │   ├─ emit CertificateSettled(agent: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], nonce: 0, slackBps: 0, maxLeverageBps: 45156 [4.515e4], feeBps: 25, feeCharged: 2500000000000000000 [2.5e18], newStateRoot: 0x105ed2c9ece133136a7f6ae0d3c5e4bb2713b40115e9f0830b8b4dfa1d3e1a43)
+    │   └─ ← [Return]
+    └─ ← [Revert] next call did not revert as expected
+
+Backtrace:
+  at AuditPoCTest.test_POC_A01_unboundedAmountInDrainsAgentAllowance
+
+[FAIL: next call did not revert as expected] test_POC_A02_instantMaturityGriefSeizesCollateral() (gas: 684153)
+Traces:
+  [684153] AuditPoCTest::test_POC_A02_instantMaturityGriefSeizesCollateral()
+    ├─ [53200] MockToken::mint(lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], 1000000000000000000000000 [1e24])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], amount: 1000000000000000000000000 [1e24])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B])
+    │   └─ ← [Return]
+    ├─ [46288] MockToken::approve(PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], spender: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::prank(lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B])
+    │   └─ ← [Return]
+    ├─ [124740] PrimeCreditVault::depositSenior(1000000000000000000000000 [1e24])
+    │   ├─ [31881] MockToken::transferFrom(lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 1000000000000000000000000 [1e24])
+    │   │   ├─ emit Transfer(from: lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], to: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], amount: 1000000000000000000000000 [1e24])
+    │   │   └─ ← [Return] true
+    │   ├─ emit SeniorDeposited(lp: lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], amount: 1000000000000000000000000 [1e24], shares: 1000000000000000000000000 [1e24])
+    │   └─ ← [Stop]
+    ├─ [53200] MockToken::mint(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 1000000000000000000000 [1e21])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], amount: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052])
+    │   └─ ← [Return]
+    ├─ [46288] MockToken::approve(PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], spender: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::prank(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052])
+    │   └─ ← [Return]
+    ├─ [63554] PrimeCreditVault::depositCollateral(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 1000000000000000000000 [1e21])
+    │   ├─ [14781] MockToken::transferFrom(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 1000000000000000000000 [1e21])
+    │   │   ├─ emit Transfer(from: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], to: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], amount: 1000000000000000000000 [1e21])
+    │   │   └─ ← [Return] true
+    │   ├─ emit CollateralDeposited(agent: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], amount: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [0] VM::sign("<pk>", 0x263c3c2a0b0057b148a2d8d3b34aebafe84350ae29c6741c4598912d4fb2ba36) [staticcall]
+    │   └─ ← [Return] 28, 0x46e575585d19b14adf23ccff19d96c6cf4bb58c273ba4fb824890eb02c2a7e7f, 0x47a759ee4939ea91dbd5c879e16e3612b3af0854af413652542c520d166ea392
+    ├─ [0] VM::prank(attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e])
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(custom error 0xf4844814)
+    │   └─ ← [Return]
+    ├─ [262763] ParametricGuard::executePrimeCredit(ActionCertificate({ signerEpoch: 1, nonce: 0, deadline: 18446744073709551615 [1.844e19], refusalCode: 0, slackBps: 9375, maxLeverageBps: 45156 [4.515e4], agentId: 0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052, prevStateHash: 0x0000000000000000000000000000000000000000000000000000000000000000, nextStateHash: 0x105ed2c9ece133136a7f6ae0d3c5e4bb2713b40115e9f0830b8b4dfa1d3e1a43, complianceLeaf: 0xb0a086aeb8e3c1ed6298f1b4d05d9d8713ac574086c95896f4a937da9c46021c }), 0x46e575585d19b14adf23ccff19d96c6cf4bb58c273ba4fb824890eb02c2a7e7f47a759ee4939ea91dbd5c879e16e3612b3af0854af413652542c520d166ea3921c, 100000000000000000000 [1e20], 1)
+    │   ├─ [3000] PRECOMPILES::ecrecover(0x263c3c2a0b0057b148a2d8d3b34aebafe84350ae29c6741c4598912d4fb2ba36, 28, 32067317265265390829496509420776569339705379923483663253870008390716211494527, 32409896388833697570394729659084961489057138018399924752785262686932768301970) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [7300] UnderwriterKeyManager::isValidUnderwriter(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [2443] PrimeCreditVault::collateralOf(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052]) [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   ├─ [6116] PrimeCreditVault::tvl() [staticcall]
+    │   │   ├─ [2555] MockToken::balanceOf(PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a]) [staticcall]
+    │   │   │   └─ ← [Return] 1001000000000000000000000 [1.001e24]
+    │   │   └─ ← [Return] 1001000000000000000000000 [1.001e24]
+    │   ├─ [105066] PrimeCreditVault::executeCreditLine(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 100000000000000000000 [1e20], 60000000000000000 [6e16], 1)
+    │   │   ├─ [27680] MockToken::transfer(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 100000000000000000000 [1e20])
+    │   │   │   ├─ emit Transfer(from: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], to: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], amount: 100000000000000000000 [1e20])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ emit CreditLineDrawn(agent: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], principal: 100000000000000000000 [1e20], fee: 60000000000000000 [6e16], maturity: 1)
+    │   │   └─ ← [Stop]
+    │   ├─ emit PrimeCreditDrawn(agent: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], signer: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, principal: 100000000000000000000 [1e20], fee: 60000000000000000 [6e16], maturity: 1)
+    │   └─ ← [Return]
+    └─ ← [Revert] next call did not revert as expected
+
+Backtrace:
+  at AuditPoCTest.test_POC_A02_instantMaturityGriefSeizesCollateral
+
+[FAIL: next call did not revert as expected] test_POC_A03_maxMaturityEvasion() (gas: 683987)
+Traces:
+  [683987] AuditPoCTest::test_POC_A03_maxMaturityEvasion()
+    ├─ [53200] MockToken::mint(lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], 1000000000000000000000000 [1e24])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], amount: 1000000000000000000000000 [1e24])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B])
+    │   └─ ← [Return]
+    ├─ [46288] MockToken::approve(PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], spender: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::prank(lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B])
+    │   └─ ← [Return]
+    ├─ [124740] PrimeCreditVault::depositSenior(1000000000000000000000000 [1e24])
+    │   ├─ [31881] MockToken::transferFrom(lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 1000000000000000000000000 [1e24])
+    │   │   ├─ emit Transfer(from: lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], to: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], amount: 1000000000000000000000000 [1e24])
+    │   │   └─ ← [Return] true
+    │   ├─ emit SeniorDeposited(lp: lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], amount: 1000000000000000000000000 [1e24], shares: 1000000000000000000000000 [1e24])
+    │   └─ ← [Stop]
+    ├─ [53200] MockToken::mint(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 1000000000000000000000 [1e21])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], amount: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052])
+    │   └─ ← [Return]
+    ├─ [46288] MockToken::approve(PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], spender: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::prank(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052])
+    │   └─ ← [Return]
+    ├─ [63554] PrimeCreditVault::depositCollateral(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 1000000000000000000000 [1e21])
+    │   ├─ [14781] MockToken::transferFrom(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 1000000000000000000000 [1e21])
+    │   │   ├─ emit Transfer(from: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], to: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], amount: 1000000000000000000000 [1e21])
+    │   │   └─ ← [Return] true
+    │   ├─ emit CollateralDeposited(agent: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], amount: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [0] VM::sign("<pk>", 0x263c3c2a0b0057b148a2d8d3b34aebafe84350ae29c6741c4598912d4fb2ba36) [staticcall]
+    │   └─ ← [Return] 28, 0x46e575585d19b14adf23ccff19d96c6cf4bb58c273ba4fb824890eb02c2a7e7f, 0x47a759ee4939ea91dbd5c879e16e3612b3af0854af413652542c520d166ea392
+    ├─ [0] VM::prank(attacker: [0x9dF0C6b0066D5317aA5b38B36850548DaCCa6B4e])
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(custom error 0xf4844814)
+    │   └─ ← [Return]
+    ├─ [262847] ParametricGuard::executePrimeCredit(ActionCertificate({ signerEpoch: 1, nonce: 0, deadline: 18446744073709551615 [1.844e19], refusalCode: 0, slackBps: 9375, maxLeverageBps: 45156 [4.515e4], agentId: 0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052, prevStateHash: 0x0000000000000000000000000000000000000000000000000000000000000000, nextStateHash: 0x105ed2c9ece133136a7f6ae0d3c5e4bb2713b40115e9f0830b8b4dfa1d3e1a43, complianceLeaf: 0xb0a086aeb8e3c1ed6298f1b4d05d9d8713ac574086c95896f4a937da9c46021c }), 0x46e575585d19b14adf23ccff19d96c6cf4bb58c273ba4fb824890eb02c2a7e7f47a759ee4939ea91dbd5c879e16e3612b3af0854af413652542c520d166ea3921c, 100000000000000000000 [1e20], 18446744073709551615 [1.844e19])
+    │   ├─ [3000] PRECOMPILES::ecrecover(0x263c3c2a0b0057b148a2d8d3b34aebafe84350ae29c6741c4598912d4fb2ba36, 28, 32067317265265390829496509420776569339705379923483663253870008390716211494527, 32409896388833697570394729659084961489057138018399924752785262686932768301970) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [7300] UnderwriterKeyManager::isValidUnderwriter(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [2443] PrimeCreditVault::collateralOf(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052]) [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   ├─ [6116] PrimeCreditVault::tvl() [staticcall]
+    │   │   ├─ [2555] MockToken::balanceOf(PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a]) [staticcall]
+    │   │   │   └─ ← [Return] 1001000000000000000000000 [1.001e24]
+    │   │   └─ ← [Return] 1001000000000000000000000 [1.001e24]
+    │   ├─ [105066] PrimeCreditVault::executeCreditLine(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 100000000000000000000 [1e20], 60000000000000000 [6e16], 18446744073709551615 [1.844e19])
+    │   │   ├─ [27680] MockToken::transfer(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 100000000000000000000 [1e20])
+    │   │   │   ├─ emit Transfer(from: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], to: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], amount: 100000000000000000000 [1e20])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ emit CreditLineDrawn(agent: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], principal: 100000000000000000000 [1e20], fee: 60000000000000000 [6e16], maturity: 18446744073709551615 [1.844e19])
+    │   │   └─ ← [Stop]
+    │   ├─ emit PrimeCreditDrawn(agent: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], signer: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, principal: 100000000000000000000 [1e20], fee: 60000000000000000 [6e16], maturity: 18446744073709551615 [1.844e19])
+    │   └─ ← [Return]
+    └─ ← [Revert] next call did not revert as expected
+
+Backtrace:
+  at AuditPoCTest.test_POC_A03_maxMaturityEvasion
+
+[FAIL: next call did not revert as expected] test_POC_A04_secondDrawExtendsDueAt() (gas: 809905)
+Traces:
+  [809905] AuditPoCTest::test_POC_A04_secondDrawExtendsDueAt()
+    ├─ [53200] MockToken::mint(lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], 1000000000000000000000000 [1e24])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], amount: 1000000000000000000000000 [1e24])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B])
+    │   └─ ← [Return]
+    ├─ [46288] MockToken::approve(PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], spender: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::prank(lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B])
+    │   └─ ← [Return]
+    ├─ [124740] PrimeCreditVault::depositSenior(1000000000000000000000000 [1e24])
+    │   ├─ [31881] MockToken::transferFrom(lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 1000000000000000000000000 [1e24])
+    │   │   ├─ emit Transfer(from: lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], to: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], amount: 1000000000000000000000000 [1e24])
+    │   │   └─ ← [Return] true
+    │   ├─ emit SeniorDeposited(lp: lp-senior: [0x6e1Ce2b69A8607D8F9B6A942E6e2B65c305EF01B], amount: 1000000000000000000000000 [1e24], shares: 1000000000000000000000000 [1e24])
+    │   └─ ← [Stop]
+    ├─ [53200] MockToken::mint(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 1000000000000000000000 [1e21])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], amount: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052])
+    │   └─ ← [Return]
+    ├─ [46288] MockToken::approve(PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], spender: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::prank(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052])
+    │   └─ ← [Return]
+    ├─ [63554] PrimeCreditVault::depositCollateral(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 1000000000000000000000 [1e21])
+    │   ├─ [14781] MockToken::transferFrom(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 1000000000000000000000 [1e21])
+    │   │   ├─ emit Transfer(from: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], to: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], amount: 1000000000000000000000 [1e21])
+    │   │   └─ ← [Return] true
+    │   ├─ emit CollateralDeposited(agent: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], amount: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [0] VM::sign("<pk>", 0x263c3c2a0b0057b148a2d8d3b34aebafe84350ae29c6741c4598912d4fb2ba36) [staticcall]
+    │   └─ ← [Return] 28, 0x46e575585d19b14adf23ccff19d96c6cf4bb58c273ba4fb824890eb02c2a7e7f, 0x47a759ee4939ea91dbd5c879e16e3612b3af0854af413652542c520d166ea392
+    ├─ [262787] ParametricGuard::executePrimeCredit(ActionCertificate({ signerEpoch: 1, nonce: 0, deadline: 18446744073709551615 [1.844e19], refusalCode: 0, slackBps: 9375, maxLeverageBps: 45156 [4.515e4], agentId: 0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052, prevStateHash: 0x0000000000000000000000000000000000000000000000000000000000000000, nextStateHash: 0x105ed2c9ece133136a7f6ae0d3c5e4bb2713b40115e9f0830b8b4dfa1d3e1a43, complianceLeaf: 0xb0a086aeb8e3c1ed6298f1b4d05d9d8713ac574086c95896f4a937da9c46021c }), 0x46e575585d19b14adf23ccff19d96c6cf4bb58c273ba4fb824890eb02c2a7e7f47a759ee4939ea91dbd5c879e16e3612b3af0854af413652542c520d166ea3921c, 100000000000000000000 [1e20], 2592001 [2.592e6])
+    │   ├─ [3000] PRECOMPILES::ecrecover(0x263c3c2a0b0057b148a2d8d3b34aebafe84350ae29c6741c4598912d4fb2ba36, 28, 32067317265265390829496509420776569339705379923483663253870008390716211494527, 32409896388833697570394729659084961489057138018399924752785262686932768301970) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [7300] UnderwriterKeyManager::isValidUnderwriter(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [2443] PrimeCreditVault::collateralOf(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052]) [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   ├─ [6116] PrimeCreditVault::tvl() [staticcall]
+    │   │   ├─ [2555] MockToken::balanceOf(PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a]) [staticcall]
+    │   │   │   └─ ← [Return] 1001000000000000000000000 [1.001e24]
+    │   │   └─ ← [Return] 1001000000000000000000000 [1.001e24]
+    │   ├─ [105066] PrimeCreditVault::executeCreditLine(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 100000000000000000000 [1e20], 60000000000000000 [6e16], 2592001 [2.592e6])
+    │   │   ├─ [27680] MockToken::transfer(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 100000000000000000000 [1e20])
+    │   │   │   ├─ emit Transfer(from: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], to: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], amount: 100000000000000000000 [1e20])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ emit CreditLineDrawn(agent: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], principal: 100000000000000000000 [1e20], fee: 60000000000000000 [6e16], maturity: 2592001 [2.592e6])
+    │   │   └─ ← [Stop]
+    │   ├─ emit PrimeCreditDrawn(agent: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], signer: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, principal: 100000000000000000000 [1e20], fee: 60000000000000000 [6e16], maturity: 2592001 [2.592e6])
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(custom error 0xf4844814)
+    │   └─ ← [Return]
+    ├─ [0] VM::sign("<pk>", 0x7eba1c50a3039e35899489cf9db81eac6ad588221e1bd7a4b698c5831ee82758) [staticcall]
+    │   └─ ← [Return] 28, 0xbaacd8f50c8f1baddefcfbfbb8f7c9e4f57dd3e3c75b88e65a30b1afe18f9036, 0x6cc9e8cf8b59873a3e6bdfbe80bba425b78f4c785cf1fcac1772c87e1260c737
+    ├─ [123595] ParametricGuard::executePrimeCredit(ActionCertificate({ signerEpoch: 1, nonce: 1, deadline: 18446744073709551615 [1.844e19], refusalCode: 0, slackBps: 9375, maxLeverageBps: 45156 [4.515e4], agentId: 0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052, prevStateHash: 0x105ed2c9ece133136a7f6ae0d3c5e4bb2713b40115e9f0830b8b4dfa1d3e1a43, nextStateHash: 0x4b8c1356232b43b1f6bbd36a34c7d91454d2c1fec3de07920699ec735aa3ebf1, complianceLeaf: 0xab43626b147349d03c8f4fae048aa51930af260249317c4bdb5149ba860f9bcc }), 0xbaacd8f50c8f1baddefcfbfbb8f7c9e4f57dd3e3c75b88e65a30b1afe18f90366cc9e8cf8b59873a3e6bdfbe80bba425b78f4c785cf1fcac1772c87e1260c7371c, 100000000000000000000 [1e20], 31536001 [3.153e7])
+    │   ├─ [3000] PRECOMPILES::ecrecover(0x7eba1c50a3039e35899489cf9db81eac6ad588221e1bd7a4b698c5831ee82758, 28, 84435584915349889322491826381269180901057905682307844869199279908630217855030, 49206530707549879026114663712279166185904471298718018271116830942731633215287) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [7300] UnderwriterKeyManager::isValidUnderwriter(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [2443] PrimeCreditVault::collateralOf(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052]) [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000 [1e21]
+    │   ├─ [6116] PrimeCreditVault::tvl() [staticcall]
+    │   │   ├─ [2555] MockToken::balanceOf(PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a]) [staticcall]
+    │   │   │   └─ ← [Return] 1000900000000000000000000 [1e24]
+    │   │   └─ ← [Return] 1000900000000000000000000 [1e24]
+    │   ├─ [36666] PrimeCreditVault::executeCreditLine(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 100000000000000000000 [1e20], 60000000000000000 [6e16], 31536001 [3.153e7])
+    │   │   ├─ [10580] MockToken::transfer(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 100000000000000000000 [1e20])
+    │   │   │   ├─ emit Transfer(from: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], to: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], amount: 100000000000000000000 [1e20])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ emit CreditLineDrawn(agent: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], principal: 100000000000000000000 [1e20], fee: 60000000000000000 [6e16], maturity: 31536001 [3.153e7])
+    │   │   └─ ← [Stop]
+    │   ├─ emit PrimeCreditDrawn(agent: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], signer: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, principal: 100000000000000000000 [1e20], fee: 60000000000000000 [6e16], maturity: 31536001 [3.153e7])
+    │   └─ ← [Return]
+    └─ ← [Revert] next call did not revert as expected
+
+Backtrace:
+  at AuditPoCTest.test_POC_A04_secondDrawExtendsDueAt
+
+[FAIL: re-entrant repay must be reverted by the guard] test_POC_A05_hookTokenReentersRepay() (gas: 2834581)
+Traces:
+  [2834581] AuditPoCTest::test_POC_A05_hookTokenReentersRepay()
+    ├─ [427279] → new HookToken@0xD6BbDE9174b1CdAa358d2Cf4D57D1a9F7178FBfF
+    │   └─ ← [Return] 1731 bytes of code
+    ├─ [1067149] VM::deployCode("src/PrimeCreditVault.sol:PrimeCreditVault", 0x000000000000000000000000d6bbde9174b1cdaa358d2cf4d57d1a9f7178fbff)
+    │   ├─ [1034855] → new PrimeCreditVault@0x15cF58144EF33af1e14b5208015d11F9143E27b9
+    │   │   └─ ← [Return] 4437 bytes of code
+    │   └─ ← [Return] PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9]
+    ├─ [112903] → new StubGuard@0x212224D2F2d262cd093eE13240ca4873fcCBbA3C
+    │   └─ ← [Return] 275 bytes of code
+    ├─ [46403] PrimeCreditVault::setGuard(StubGuard: [0x212224D2F2d262cd093eE13240ca4873fcCBbA3C])
+    │   └─ ← [Stop]
+    ├─ [0] VM::addr(<pk>) [staticcall]
+    │   └─ ← [Return] agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE]
+    ├─ [0] VM::label(agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], "agent")
+    │   └─ ← [Return]
+    ├─ [232809] → new ReentrantAttacker@0x3D7Ebc40AF7092E3F1C81F2e996cbA5Cae2090d7
+    │   └─ ← [Return] 821 bytes of code
+    ├─ [0] VM::addr(<pk>) [staticcall]
+    │   └─ ← [Return] lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9]
+    ├─ [0] VM::label(lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9], "lp")
+    │   └─ ← [Return]
+    ├─ [68203] HookToken::mint(lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9], 1000000000000000000000 [1e21])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9], amount: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9])
+    │   └─ ← [Return]
+    ├─ [46244] HookToken::approve(PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9], spender: PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::prank(lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9])
+    │   └─ ← [Return]
+    ├─ [130151] PrimeCreditVault::depositSenior(1000000000000000000000 [1e21])
+    │   ├─ [37292] HookToken::transferFrom(lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9], PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], 1000000000000000000000 [1e21])
+    │   │   ├─ emit Transfer(from: lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9], to: PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], amount: 1000000000000000000000 [1e21])
+    │   │   └─ ← [Return] true
+    │   ├─ emit SeniorDeposited(lp: lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9], amount: 1000000000000000000000 [1e21], shares: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [51091] HookToken::mint(agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], 1000000000000000000000 [1e21])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], amount: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE])
+    │   └─ ← [Return]
+    ├─ [46244] HookToken::approve(PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], spender: PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::prank(agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE])
+    │   └─ ← [Return]
+    ├─ [68953] PrimeCreditVault::depositCollateral(agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], 1000000000000000000000 [1e21])
+    │   ├─ [20192] HookToken::transferFrom(agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], 1000000000000000000000 [1e21])
+    │   │   ├─ emit Transfer(from: agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], to: PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], amount: 1000000000000000000000 [1e21])
+    │   │   └─ ← [Return] true
+    │   ├─ emit CollateralDeposited(agent: agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], amount: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [137274] StubGuard::draw(PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], 100000000000000000000 [1e20], 10000000000000000000 [1e19], 2592001 [2.592e6])
+    │   ├─ [111742] PrimeCreditVault::executeCreditLine(agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], 100000000000000000000 [1e20], 10000000000000000000 [1e19], 2592001 [2.592e6])
+    │   │   ├─ [29856] HookToken::transfer(agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], 100000000000000000000 [1e20])
+    │   │   │   ├─ emit Transfer(from: PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], to: agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], amount: 100000000000000000000 [1e20])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ emit CreditLineDrawn(agent: agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], principal: 100000000000000000000 [1e20], fee: 10000000000000000000 [1e19], maturity: 2592001 [2.592e6])
+    │   │   └─ ← [Stop]
+    │   └─ ← [Stop]
+    ├─ [5078] PrimeCreditVault::debtOf(agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE]) [staticcall]
+    │   └─ ← [Return] 110000000000000000000 [1.1e20]
+    ├─ [0] VM::assertEq(110000000000000000000 [1.1e20], 110000000000000000000 [1.1e20]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [43898] HookToken::setHook(ReentrantAttacker: [0x3D7Ebc40AF7092E3F1C81F2e996cbA5Cae2090d7])
+    │   └─ ← [Return]
+    ├─ [51103] HookToken::mint(ReentrantAttacker: [0x3D7Ebc40AF7092E3F1C81F2e996cbA5Cae2090d7], 1000000000000000000000 [1e21])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: ReentrantAttacker: [0x3D7Ebc40AF7092E3F1C81F2e996cbA5Cae2090d7], amount: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(ReentrantAttacker: [0x3D7Ebc40AF7092E3F1C81F2e996cbA5Cae2090d7])
+    │   └─ ← [Return]
+    ├─ [46244] HookToken::approve(PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: ReentrantAttacker: [0x3D7Ebc40AF7092E3F1C81F2e996cbA5Cae2090d7], spender: PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::prank(ReentrantAttacker: [0x3D7Ebc40AF7092E3F1C81F2e996cbA5Cae2090d7])
+    │   └─ ← [Return]
+    ├─ [117250] PrimeCreditVault::repay(agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], 10000000000000000000 [1e19])
+    │   ├─ [83371] HookToken::transferFrom(ReentrantAttacker: [0x3D7Ebc40AF7092E3F1C81F2e996cbA5Cae2090d7], PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], 10000000000000000000 [1e19])
+    │   │   ├─ emit Transfer(from: ReentrantAttacker: [0x3D7Ebc40AF7092E3F1C81F2e996cbA5Cae2090d7], to: PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], amount: 10000000000000000000 [1e19])
+    │   │   ├─ [62698] ReentrantAttacker::onTokenTransfer(ReentrantAttacker: [0x3D7Ebc40AF7092E3F1C81F2e996cbA5Cae2090d7], PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], 10000000000000000000 [1e19])
+    │   │   │   ├─ [39577] PrimeCreditVault::repay(agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], 1000000000000000000 [1e18])
+    │   │   │   │   ├─ [4716] HookToken::transferFrom(ReentrantAttacker: [0x3D7Ebc40AF7092E3F1C81F2e996cbA5Cae2090d7], PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], 1000000000000000000 [1e18])
+    │   │   │   │   │   ├─ emit Transfer(from: ReentrantAttacker: [0x3D7Ebc40AF7092E3F1C81F2e996cbA5Cae2090d7], to: PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], amount: 1000000000000000000 [1e18])
+    │   │   │   │   │   ├─ [443] ReentrantAttacker::onTokenTransfer(ReentrantAttacker: [0x3D7Ebc40AF7092E3F1C81F2e996cbA5Cae2090d7], PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], 1000000000000000000 [1e18])
+    │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   ├─ emit Repaid(agent: agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], payer: ReentrantAttacker: [0x3D7Ebc40AF7092E3F1C81F2e996cbA5Cae2090d7], amount: 1000000000000000000 [1e18], feePart: 1000000000000000000 [1e18])
+    │   │   │   │   └─ ← [Stop]
+    │   │   │   └─ ← [Return] true
+    │   │   └─ ← [Return] true
+    │   ├─ emit Repaid(agent: agent: [0x5fA59300b772D54451e6921c4a0db8FD3dDAD8cE], payer: ReentrantAttacker: [0x3D7Ebc40AF7092E3F1C81F2e996cbA5Cae2090d7], amount: 10000000000000000000 [1e19], feePart: 9000000000000000000 [9e18])
+    │   └─ ← [Stop]
+    ├─ [2302] ReentrantAttacker::reentryAttempted() [staticcall]
+    │   └─ ← [Return] true
+    ├─ [0] VM::assertTrue(true, "hook must have fired") [staticcall]
+    │   └─ ← [Return]
+    ├─ [2273] ReentrantAttacker::reentryReverted() [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] VM::assertTrue(false, "re-entrant repay must be reverted by the guard") [staticcall]
+    │   └─ ← [Revert] re-entrant repay must be reverted by the guard
+    └─ ← [Revert] re-entrant repay must be reverted by the guard
+
+Backtrace:
+  at VM.assertTrue
+  at AuditPoCTest.test_POC_A05_hookTokenReentersRepay
+
+[FAIL: must credit the received (post-fee) amount: 100000000000000000000 != 99000000000000000000] test_POC_A06_feeOnTransferTokenLocksRedemption() (gas: 1713084)
+Traces:
+  [1713084] AuditPoCTest::test_POC_A06_feeOnTransferTokenLocksRedemption()
+    ├─ [356775] → new FeeOnTransferToken@0xD6BbDE9174b1CdAa358d2Cf4D57D1a9F7178FBfF
+    │   └─ ← [Return] 1405 bytes of code
+    ├─ [1067149] VM::deployCode("src/PrimeCreditVault.sol:PrimeCreditVault", 0x000000000000000000000000d6bbde9174b1cdaa358d2cf4d57d1a9f7178fbff)
+    │   ├─ [1034855] → new PrimeCreditVault@0x15cF58144EF33af1e14b5208015d11F9143E27b9
+    │   │   └─ ← [Return] 4437 bytes of code
+    │   └─ ← [Return] PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9]
+    ├─ [0] VM::addr(<pk>) [staticcall]
+    │   └─ ← [Return] lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9]
+    ├─ [0] VM::label(lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9], "lp")
+    │   └─ ← [Return]
+    ├─ [68177] FeeOnTransferToken::mint(lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9], 100000000000000000000 [1e20])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9], amount: 100000000000000000000 [1e20])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9])
+    │   └─ ← [Return]
+    ├─ [46240] FeeOnTransferToken::approve(PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9], spender: PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::prank(lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9])
+    │   └─ ← [Return]
+    ├─ [128139] PrimeCreditVault::depositSenior(100000000000000000000 [1e20])
+    │   ├─ [35280] FeeOnTransferToken::transferFrom(lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9], PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], 100000000000000000000 [1e20])
+    │   │   ├─ emit Transfer(from: lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9], to: PrimeCreditVault: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], amount: 99000000000000000000 [9.9e19])
+    │   │   └─ ← [Return] true
+    │   ├─ emit SeniorDeposited(lp: lp: [0x44bC268D6f10DfB004c5b9afe91648b1c7c8b6D9], amount: 100000000000000000000 [1e20], shares: 100000000000000000000 [1e20])
+    │   └─ ← [Stop]
+    ├─ [2822] PrimeCreditVault::seniorAssets() [staticcall]
+    │   └─ ← [Return] 100000000000000000000 [1e20]
+    ├─ [0] VM::assertEq(100000000000000000000 [1e20], 99000000000000000000 [9.9e19], "must credit the received (post-fee) amount") [staticcall]
+    │   └─ ← [Revert] must credit the received (post-fee) amount: 100000000000000000000 != 99000000000000000000
+    └─ ← [Revert] must credit the received (post-fee) amount: 100000000000000000000 != 99000000000000000000
+
+Backtrace:
+  at VM.assertEq
+  at AuditPoCTest.test_POC_A06_feeOnTransferTokenLocksRedemption
+
+[FAIL: TVL must be accounting-based, not balanceOf-based: 5000000000000000000000000 != 0] test_POC_A07_tvlDonationSkewsPayoutCaps() (gas: 136726)
+Traces:
+  [136726] AuditPoCTest::test_POC_A07_tvlDonationSkewsPayoutCaps()
+    ├─ [6116] PrimeCreditVault::tvl() [staticcall]
+    │   ├─ [2555] MockToken::balanceOf(PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [52984] MockToken::mint(0x000000000000000000000000000000000000bEEF, 5000000000000000000000000 [5e24])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x000000000000000000000000000000000000bEEF, amount: 5000000000000000000000000 [5e24])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [51324] MockToken::transfer(PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 5000000000000000000000000 [5e24])
+    │   ├─ emit Transfer(from: 0x000000000000000000000000000000000000bEEF, to: PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], amount: 5000000000000000000000000 [5e24])
+    │   └─ ← [Return] true
+    ├─ [6116] PrimeCreditVault::tvl() [staticcall]
+    │   ├─ [2555] MockToken::balanceOf(PrimeCreditVault: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a]) [staticcall]
+    │   │   └─ ← [Return] 5000000000000000000000000 [5e24]
+    │   └─ ← [Return] 5000000000000000000000000 [5e24]
+    ├─ [0] VM::assertEq(5000000000000000000000000 [5e24], 0, "TVL must be accounting-based, not balanceOf-based") [staticcall]
+    │   └─ ← [Revert] TVL must be accounting-based, not balanceOf-based: 5000000000000000000000000 != 0
+    └─ ← [Revert] TVL must be accounting-based, not balanceOf-based: 5000000000000000000000000 != 0
+
+Backtrace:
+  at VM.assertEq
+  at AuditPoCTest.test_POC_A07_tvlDonationSkewsPayoutCaps
+
+[FAIL: next call did not revert as expected] test_POC_A08_registerSignerEpochRegression() (gas: 103573)
+Traces:
+  [103573] AuditPoCTest::test_POC_A08_registerSignerEpochRegression()
+    ├─ [44036] UnderwriterKeyManager::rotateSigner(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7)
+    │   ├─ emit RoleRevoked(role: 0x0ea61706dcab6405271287a1d8a2527a6b24f25ae01c1570fe316192dc7281f9, account: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, sender: AuditPoCTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496])
+    │   ├─ emit RoleGranted(role: 0x0ea61706dcab6405271287a1d8a2527a6b24f25ae01c1570fe316192dc7281f9, account: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, sender: AuditPoCTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496])
+    │   ├─ emit SignerRotated(oldSigner: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, newSigner: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, newEpoch: 2)
+    │   └─ ← [Stop]
+    ├─ [7300] UnderwriterKeyManager::isValidUnderwriter(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1) [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] VM::assertFalse(false, "rotation must kill epoch 1") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(custom error 0xf4844814)
+    │   └─ ← [Return]
+    ├─ [33098] UnderwriterKeyManager::registerSigner(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1)
+    │   ├─ emit SignerRegistered(signer: 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, epoch: 1)
+    │   └─ ← [Stop]
+    └─ ← [Revert] next call did not revert as expected
+
+Backtrace:
+  at AuditPoCTest.test_POC_A08_registerSignerEpochRegression
+
+[FAIL: next call did not revert as expected] test_POC_A09_sameTokenWashBatchIsRefused() (gas: 473050)
+Traces:
+  [473050] AuditPoCTest::test_POC_A09_sameTokenWashBatchIsRefused()
+    ├─ [53200] MockToken::mint(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 1000000000000000000000 [1e21])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], amount: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052])
+    │   └─ ← [Return]
+    ├─ [46288] MockToken::approve(ParametricGuard: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], spender: ParametricGuard: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [53200] MockToken::mint(agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], 1000000000000000000000 [1e21])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], amount: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730])
+    │   └─ ← [Return]
+    ├─ [46288] MockToken::approve(ParametricGuard: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], spender: ParametricGuard: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::expectRevert(custom error 0xf4844814)
+    │   └─ ← [Return]
+    ├─ [0] VM::sign("<pk>", 0x8004e00850c5c6e50f65b79e3b4bbac00f4000888d6ccc51b2a425507e4678fd) [staticcall]
+    │   └─ ← [Return] 27, 0xc80b189f1f3701ac2a94c0887bdd7adad28d40ec3fc39571a660b9e5c14f3621, 0x07808afc369ace502ee107e06007b59feecf8b5290dc2700af057aab16f4899b
+    ├─ [0] VM::sign("<pk>", 0xb25b690221b74cf048e978e510e0a614dd2642c96a56e33276d9142b4ef71051) [staticcall]
+    │   └─ ← [Return] 27, 0x76433f01cc285bfbeafe0da6365072cf889a95b2f66c96d7478339461607c432, 0x35b35d3d26408de60b07a3a34e4defdfbb1c7ebce66bc8a3ddc07e795501833d
+    ├─ [0] VM::sign("<pk>", 0xe3011211246578d038e4c6772bb145c2d721d7f1571bbc64a860d7d7a3681376) [staticcall]
+    │   └─ ← [Return] 27, 0x0f73354ceacccb193c10642c0be1d17234f801199e4d84506c83b17d07459ed3, 0x57ae99f930e38c5f0e71e247259f8deaf11509fc3c3203040b538ff9b8a18860
+    ├─ [238001] ParametricGuard::settleNettedBatch(NettedBatchCertificate({ signerEpoch: 1, nonce: 1, deadline: 18446744073709551615 [1.844e19], agentA: 0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052, agentB: 0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730, tokenA: 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f, tokenB: 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f, amountA: 100000000000000000000 [1e20], amountB: 100000000000000000000 [1e20], nettingFeeBps: 12, intentADigest: 0xb25b690221b74cf048e978e510e0a614dd2642c96a56e33276d9142b4ef71051, intentBDigest: 0xe3011211246578d038e4c6772bb145c2d721d7f1571bbc64a860d7d7a3681376, stateRootA: 0x377ce51f66b5885bc5e6c3a7c7a1b85b1fe0c9aa84b0c62c83530b0a583f8d0d, stateRootB: 0x15875667ab8eb6801af8dd49f5bdfa62b73840c2dad3d427c1775567f7734a07 }), 0xc80b189f1f3701ac2a94c0887bdd7adad28d40ec3fc39571a660b9e5c14f362107808afc369ace502ee107e06007b59feecf8b5290dc2700af057aab16f4899b1b, ActionCertificate({ signerEpoch: 1, nonce: 0, deadline: 18446744073709551615 [1.844e19], refusalCode: 0, slackBps: 9375, maxLeverageBps: 45156 [4.515e4], agentId: 0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052, prevStateHash: 0x0000000000000000000000000000000000000000000000000000000000000000, nextStateHash: 0x377ce51f66b5885bc5e6c3a7c7a1b85b1fe0c9aa84b0c62c83530b0a583f8d0d, complianceLeaf: 0xb0a086aeb8e3c1ed6298f1b4d05d9d8713ac574086c95896f4a937da9c46021c }), 0x76433f01cc285bfbeafe0da6365072cf889a95b2f66c96d7478339461607c43235b35d3d26408de60b07a3a34e4defdfbb1c7ebce66bc8a3ddc07e795501833d1b, ActionCertificate({ signerEpoch: 1, nonce: 0, deadline: 18446744073709551615 [1.844e19], refusalCode: 0, slackBps: 9375, maxLeverageBps: 45156 [4.515e4], agentId: 0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730, prevStateHash: 0x0000000000000000000000000000000000000000000000000000000000000000, nextStateHash: 0x15875667ab8eb6801af8dd49f5bdfa62b73840c2dad3d427c1775567f7734a07, complianceLeaf: 0x5ec875b9adc67b4268489439d85b78ee7ad72349c1789d398deb5ece2dceea36 }), 0x0f73354ceacccb193c10642c0be1d17234f801199e4d84506c83b17d07459ed357ae99f930e38c5f0e71e247259f8deaf11509fc3c3203040b538ff9b8a188601b)
+    │   ├─ [3000] PRECOMPILES::ecrecover(0x8004e00850c5c6e50f65b79e3b4bbac00f4000888d6ccc51b2a425507e4678fd, 27, 90482174966196992369804940835370882786905408719966600203269446919628642006561, 3393305605027462340677506534621218930233227525017131477689116433873531865499) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [7300] UnderwriterKeyManager::isValidUnderwriter(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [3000] PRECOMPILES::ecrecover(0xb25b690221b74cf048e978e510e0a614dd2642c96a56e33276d9142b4ef71051, 27, 53491729744645690409439018094756904255083979887682019810452949448671818662962, 24289490110503870775993252603660458594205264422415428245090096235475311362877) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [1300] UnderwriterKeyManager::isValidUnderwriter(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [3000] PRECOMPILES::ecrecover(0xe3011211246578d038e4c6772bb145c2d721d7f1571bbc64a860d7d7a3681376, 27, 6988248007438159976520356900935707764463291459868198058717472420430321393363, 39659711901381991690319253527706303279398859866275981996768396696973704530016) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [1300] UnderwriterKeyManager::isValidUnderwriter(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [31881] MockToken::transferFrom(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 0x0000000000000000000000000000000000000FEE, 60000000000000000 [6e16])
+    │   │   ├─ emit Transfer(from: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], to: 0x0000000000000000000000000000000000000FEE, amount: 60000000000000000 [6e16])
+    │   │   └─ ← [Return] true
+    │   ├─ [7981] MockToken::transferFrom(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], 99940000000000000000 [9.994e19])
+    │   │   ├─ emit Transfer(from: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], to: agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], amount: 99940000000000000000 [9.994e19])
+    │   │   └─ ← [Return] true
+    │   ├─ [5181] MockToken::transferFrom(agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], 0x0000000000000000000000000000000000000FEE, 60000000000000000 [6e16])
+    │   │   ├─ emit Transfer(from: agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], to: 0x0000000000000000000000000000000000000FEE, amount: 60000000000000000 [6e16])
+    │   │   └─ ← [Return] true
+    │   ├─ [3181] MockToken::transferFrom(agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 99940000000000000000 [9.994e19])
+    │   │   ├─ emit Transfer(from: agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], to: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], amount: 99940000000000000000 [9.994e19])
+    │   │   └─ ← [Return] true
+    │   ├─ emit NettedBatchSettled(batchDigest: 0x8004e00850c5c6e50f65b79e3b4bbac00f4000888d6ccc51b2a425507e4678fd, agentA: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], agentB: agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], tokenA: MockToken: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], tokenB: MockToken: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], amountA: 100000000000000000000 [1e20], amountB: 100000000000000000000 [1e20], feeA: 60000000000000000 [6e16], feeB: 60000000000000000 [6e16])
+    │   └─ ← [Return]
+    └─ ← [Revert] next call did not revert as expected
+
+Backtrace:
+  at AuditPoCTest.test_POC_A09_sameTokenWashBatchIsRefused
+
+[FAIL: next call did not revert as expected] test_POC_A10_zeroAmountLegBatchIsRefused() (gas: 1160148)
+Traces:
+  [1160148] AuditPoCTest::test_POC_A10_zeroAmountLegBatchIsRefused()
+    ├─ [702025] VM::deployCode("src/mocks/MockToken.sol:MockToken", 0x000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000d3c21bcecceda1000000000000000000000000000000000000000000000000000000000000000000000c5365636f6e6420546f6b656e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004544b4e3200000000000000000000000000000000000000000000000000000000)
+    │   ├─ [669801] → new MockToken@0xD6BbDE9174b1CdAa358d2Cf4D57D1a9F7178FBfF
+    │   │   ├─ emit OwnershipTransferred(previousOwner: 0x0000000000000000000000000000000000000000, newOwner: AuditPoCTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496])
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: AuditPoCTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 1000000000000000000000000 [1e24])
+    │   │   └─ ← [Return] 2232 bytes of code
+    │   └─ ← [Return] MockToken: [0xD6BbDE9174b1CdAa358d2Cf4D57D1a9F7178FBfF]
+    ├─ [53200] MockToken::mint(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 1000000000000000000000 [1e21])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], amount: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052])
+    │   └─ ← [Return]
+    ├─ [46288] MockToken::approve(ParametricGuard: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], spender: ParametricGuard: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [53200] MockToken::mint(agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], 1000000000000000000000 [1e21])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], amount: 1000000000000000000000 [1e21])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730])
+    │   └─ ← [Return]
+    ├─ [46288] MockToken::approve(ParametricGuard: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], spender: ParametricGuard: [0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::expectRevert(custom error 0xf4844814)
+    │   └─ ← [Return]
+    ├─ [0] VM::sign("<pk>", 0x4193d4cebacf58b6f6e3b81b16e79ccb0eb45a4d9434a0610482ba776d07f368) [staticcall]
+    │   └─ ← [Return] 28, 0x75dc65f79bd826426399931c254ae271d06d44468f70e083debaa9eb2c4131ab, 0x1dc5eaf9324dd4825215626d17b67068f8c53b3b955e6764798208909a1778df
+    ├─ [0] VM::sign("<pk>", 0xb25b690221b74cf048e978e510e0a614dd2642c96a56e33276d9142b4ef71051) [staticcall]
+    │   └─ ← [Return] 27, 0x76433f01cc285bfbeafe0da6365072cf889a95b2f66c96d7478339461607c432, 0x35b35d3d26408de60b07a3a34e4defdfbb1c7ebce66bc8a3ddc07e795501833d
+    ├─ [0] VM::sign("<pk>", 0xe3011211246578d038e4c6772bb145c2d721d7f1571bbc64a860d7d7a3681376) [staticcall]
+    │   └─ ← [Return] 27, 0x0f73354ceacccb193c10642c0be1d17234f801199e4d84506c83b17d07459ed3, 0x57ae99f930e38c5f0e71e247259f8deaf11509fc3c3203040b538ff9b8a18860
+    ├─ [220845] ParametricGuard::settleNettedBatch(NettedBatchCertificate({ signerEpoch: 1, nonce: 1, deadline: 18446744073709551615 [1.844e19], agentA: 0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052, agentB: 0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730, tokenA: 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f, tokenB: 0xD6BbDE9174b1CdAa358d2Cf4D57D1a9F7178FBfF, amountA: 0, amountB: 0, nettingFeeBps: 12, intentADigest: 0xb25b690221b74cf048e978e510e0a614dd2642c96a56e33276d9142b4ef71051, intentBDigest: 0xe3011211246578d038e4c6772bb145c2d721d7f1571bbc64a860d7d7a3681376, stateRootA: 0x377ce51f66b5885bc5e6c3a7c7a1b85b1fe0c9aa84b0c62c83530b0a583f8d0d, stateRootB: 0x15875667ab8eb6801af8dd49f5bdfa62b73840c2dad3d427c1775567f7734a07 }), 0x75dc65f79bd826426399931c254ae271d06d44468f70e083debaa9eb2c4131ab1dc5eaf9324dd4825215626d17b67068f8c53b3b955e6764798208909a1778df1c, ActionCertificate({ signerEpoch: 1, nonce: 0, deadline: 18446744073709551615 [1.844e19], refusalCode: 0, slackBps: 9375, maxLeverageBps: 45156 [4.515e4], agentId: 0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052, prevStateHash: 0x0000000000000000000000000000000000000000000000000000000000000000, nextStateHash: 0x377ce51f66b5885bc5e6c3a7c7a1b85b1fe0c9aa84b0c62c83530b0a583f8d0d, complianceLeaf: 0xb0a086aeb8e3c1ed6298f1b4d05d9d8713ac574086c95896f4a937da9c46021c }), 0x76433f01cc285bfbeafe0da6365072cf889a95b2f66c96d7478339461607c43235b35d3d26408de60b07a3a34e4defdfbb1c7ebce66bc8a3ddc07e795501833d1b, ActionCertificate({ signerEpoch: 1, nonce: 0, deadline: 18446744073709551615 [1.844e19], refusalCode: 0, slackBps: 9375, maxLeverageBps: 45156 [4.515e4], agentId: 0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730, prevStateHash: 0x0000000000000000000000000000000000000000000000000000000000000000, nextStateHash: 0x15875667ab8eb6801af8dd49f5bdfa62b73840c2dad3d427c1775567f7734a07, complianceLeaf: 0x5ec875b9adc67b4268489439d85b78ee7ad72349c1789d398deb5ece2dceea36 }), 0x0f73354ceacccb193c10642c0be1d17234f801199e4d84506c83b17d07459ed357ae99f930e38c5f0e71e247259f8deaf11509fc3c3203040b538ff9b8a188601b)
+    │   ├─ [3000] PRECOMPILES::ecrecover(0x4193d4cebacf58b6f6e3b81b16e79ccb0eb45a4d9434a0610482ba776d07f368, 28, 53310013390393588560436100292820880102937263991384686798365910166054782448043, 13466763207645568123247462291140174040233838664425645307620936490850190850271) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [7300] UnderwriterKeyManager::isValidUnderwriter(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [3000] PRECOMPILES::ecrecover(0xb25b690221b74cf048e978e510e0a614dd2642c96a56e33276d9142b4ef71051, 27, 53491729744645690409439018094756904255083979887682019810452949448671818662962, 24289490110503870775993252603660458594205264422415428245090096235475311362877) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [1300] UnderwriterKeyManager::isValidUnderwriter(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [3000] PRECOMPILES::ecrecover(0xe3011211246578d038e4c6772bb145c2d721d7f1571bbc64a860d7d7a3681376, 27, 6988248007438159976520356900935707764463291459868198058717472420430321393363, 39659711901381991690319253527706303279398859866275981996768396696973704530016) [staticcall]
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   ├─ [1300] UnderwriterKeyManager::isValidUnderwriter(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [9181] MockToken::transferFrom(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 0x0000000000000000000000000000000000000FEE, 0)
+    │   │   ├─ emit Transfer(from: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], to: 0x0000000000000000000000000000000000000FEE, amount: 0)
+    │   │   └─ ← [Return] true
+    │   ├─ [5181] MockToken::transferFrom(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], 0)
+    │   │   ├─ emit Transfer(from: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], to: agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], amount: 0)
+    │   │   └─ ← [Return] true
+    │   ├─ [9181] MockToken::transferFrom(agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], 0x0000000000000000000000000000000000000FEE, 0)
+    │   │   ├─ emit Transfer(from: agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], to: 0x0000000000000000000000000000000000000FEE, amount: 0)
+    │   │   └─ ← [Return] true
+    │   ├─ [5181] MockToken::transferFrom(agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 0)
+    │   │   ├─ emit Transfer(from: agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], to: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], amount: 0)
+    │   │   └─ ← [Return] true
+    │   ├─ emit NettedBatchSettled(batchDigest: 0x4193d4cebacf58b6f6e3b81b16e79ccb0eb45a4d9434a0610482ba776d07f368, agentA: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], agentB: agent-b: [0xE6E1Fb4Fab0ff45f80fa8DD933c78839c9801730], tokenA: MockToken: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], tokenB: MockToken: [0xD6BbDE9174b1CdAa358d2Cf4D57D1a9F7178FBfF], amountA: 0, amountB: 0, feeA: 0, feeB: 0)
+    │   └─ ← [Return]
+    └─ ← [Revert] next call did not revert as expected
+
+Backtrace:
+  at AuditPoCTest.test_POC_A10_zeroAmountLegBatchIsRefused
+
+[FAIL: BLK: blacklisted] test_POC_A11_blacklistedBuyerCannotBrickBreachPayout() (gas: 2020946)
+Traces:
+  [2020946] AuditPoCTest::test_POC_A11_blacklistedBuyerCannotBrickBreachPayout()
+    ├─ [416837] → new BlacklistToken@0xD6BbDE9174b1CdAa358d2Cf4D57D1a9F7178FBfF
+    │   └─ ← [Return] 1683 bytes of code
+    ├─ [893866] VM::deployCode("src/AgentCDSMarket.sol:AgentCDSMarket", 0x000000000000000000000000d6bbde9174b1cdaa358d2cf4d57d1a9f7178fbff0000000000000000000000005991a2df15a8f6a256d3ec51e99254cd3fb576a9)
+    │   ├─ [861616] → new AgentCDSMarket@0x15cF58144EF33af1e14b5208015d11F9143E27b9
+    │   │   └─ ← [Return] 3736 bytes of code
+    │   └─ ← [Return] AgentCDSMarket: [0x15cF58144EF33af1e14b5208015d11F9143E27b9]
+    ├─ [0] VM::addr(<pk>) [staticcall]
+    │   └─ ← [Return] cds-seller: [0x8d61D1bf56d1A92d52c356EDC333ce274802Da9C]
+    ├─ [0] VM::label(cds-seller: [0x8d61D1bf56d1A92d52c356EDC333ce274802Da9C], "cds-seller")
+    │   └─ ← [Return]
+    ├─ [0] VM::addr(<pk>) [staticcall]
+    │   └─ ← [Return] cds-buyer: [0x0b80281CE0CB3D8058cB636dB4739B28C1BaF134]
+    ├─ [0] VM::label(cds-buyer: [0x0b80281CE0CB3D8058cB636dB4739B28C1BaF134], "cds-buyer")
+    │   └─ ← [Return]
+    ├─ [68177] BlacklistToken::mint(cds-seller: [0x8d61D1bf56d1A92d52c356EDC333ce274802Da9C], 250000000000000000000 [2.5e20])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: cds-seller: [0x8d61D1bf56d1A92d52c356EDC333ce274802Da9C], amount: 250000000000000000000 [2.5e20])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(cds-seller: [0x8d61D1bf56d1A92d52c356EDC333ce274802Da9C])
+    │   └─ ← [Return]
+    ├─ [46240] BlacklistToken::approve(AgentCDSMarket: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: cds-seller: [0x8d61D1bf56d1A92d52c356EDC333ce274802Da9C], spender: AgentCDSMarket: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::prank(cds-seller: [0x8d61D1bf56d1A92d52c356EDC333ce274802Da9C])
+    │   └─ ← [Return]
+    ├─ [226098] AgentCDSMarket::sellProtection(agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], 250000000000000000000 [2.5e20], 9900, 100, 604800 [6.048e5])
+    │   ├─ [39546] BlacklistToken::transferFrom(cds-seller: [0x8d61D1bf56d1A92d52c356EDC333ce274802Da9C], AgentCDSMarket: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], 250000000000000000000 [2.5e20])
+    │   │   ├─ emit Transfer(from: cds-seller: [0x8d61D1bf56d1A92d52c356EDC333ce274802Da9C], to: AgentCDSMarket: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], amount: 250000000000000000000 [2.5e20])
+    │   │   └─ ← [Return] true
+    │   ├─ emit ProtectionSold(id: 0, agent: agent-a: [0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052], seller: cds-seller: [0x8d61D1bf56d1A92d52c356EDC333ce274802Da9C], notional: 250000000000000000000 [2.5e20], strikeBps: 9900, premium: 2500000000000000000 [2.5e18], expiresAt: 604801 [6.048e5])
+    │   └─ ← [Return] 0
+    ├─ [51065] BlacklistToken::mint(cds-buyer: [0x0b80281CE0CB3D8058cB636dB4739B28C1BaF134], 3000000000000000000 [3e18])
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: cds-buyer: [0x0b80281CE0CB3D8058cB636dB4739B28C1BaF134], amount: 3000000000000000000 [3e18])
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(cds-buyer: [0x0b80281CE0CB3D8058cB636dB4739B28C1BaF134])
+    │   └─ ← [Return]
+    ├─ [46240] BlacklistToken::approve(AgentCDSMarket: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: cds-buyer: [0x0b80281CE0CB3D8058cB636dB4739B28C1BaF134], spender: AgentCDSMarket: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [0] VM::prank(cds-buyer: [0x0b80281CE0CB3D8058cB636dB4739B28C1BaF134])
+    │   └─ ← [Return]
+    ├─ [80140] AgentCDSMarket::buyProtection(0)
+    │   ├─ [22446] BlacklistToken::transferFrom(cds-buyer: [0x0b80281CE0CB3D8058cB636dB4739B28C1BaF134], AgentCDSMarket: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], 2500000000000000000 [2.5e18])
+    │   │   ├─ emit Transfer(from: cds-buyer: [0x0b80281CE0CB3D8058cB636dB4739B28C1BaF134], to: AgentCDSMarket: [0x15cF58144EF33af1e14b5208015d11F9143E27b9], amount: 2500000000000000000 [2.5e18])
+    │   │   └─ ← [Return] true
+    │   ├─ emit ProtectionBought(id: 0, buyer: cds-buyer: [0x0b80281CE0CB3D8058cB636dB4739B28C1BaF134])
+    │   └─ ← [Stop]
+    ├─ [44103] BlacklistToken::blacklist(cds-buyer: [0x0b80281CE0CB3D8058cB636dB4739B28C1BaF134])
+    │   └─ ← [Stop]
+    ├─ [0] VM::addr(<pk>) [staticcall]
+    │   └─ ← [Return] relayer: [0x011f44c68A9877B052C5DE168e499e05573F8dB8]
+    ├─ [0] VM::label(relayer: [0x011f44c68A9877B052C5DE168e499e05573F8dB8], "relayer")
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(relayer: [0x011f44c68A9877B052C5DE168e499e05573F8dB8])
+    │   └─ ← [Return]
+    ├─ [0] VM::sign("<pk>", 0xfb252022ef1bd1175a1461e568c9413fb1c90001172c682267dd697c9817a479) [staticcall]
+    │   └─ ← [Return] 27, 0xffb7ee77228b1c2286458ea380fb624879978c2baee5b56c4cebabfbdd3e358a, 0x77a88cebe6648324882a51fef5bfe43b897da54007d3c3f011d607c27b172290
+    ├─ [91831] AgentCDSMarket::triggerBreach(0, ActionCertificate({ signerEpoch: 1, nonce: 0, deadline: 18446744073709551615 [1.844e19], refusalCode: 0, slackBps: 4000, maxLeverageBps: 16400 [1.64e4], agentId: 0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052, prevStateHash: 0x0000000000000000000000000000000000000000000000000000000000000000, nextStateHash: 0x4b8c1356232b43b1f6bbd36a34c7d91454d2c1fec3de07920699ec735aa3ebf1, complianceLeaf: 0xb0a086aeb8e3c1ed6298f1b4d05d9d8713ac574086c95896f4a937da9c46021c }), 0xffb7ee77228b1c2286458ea380fb624879978c2baee5b56c4cebabfbdd3e358a77a88cebe6648324882a51fef5bfe43b897da54007d3c3f011d607c27b1722901b)
+    │   ├─ [16284] ParametricGuard::verifyCertificate(ActionCertificate({ signerEpoch: 1, nonce: 0, deadline: 18446744073709551615 [1.844e19], refusalCode: 0, slackBps: 4000, maxLeverageBps: 16400 [1.64e4], agentId: 0x137492A4F2a3D0a2b6FAB9710b570855ab9Cb052, prevStateHash: 0x0000000000000000000000000000000000000000000000000000000000000000, nextStateHash: 0x4b8c1356232b43b1f6bbd36a34c7d91454d2c1fec3de07920699ec735aa3ebf1, complianceLeaf: 0xb0a086aeb8e3c1ed6298f1b4d05d9d8713ac574086c95896f4a937da9c46021c }), 0xffb7ee77228b1c2286458ea380fb624879978c2baee5b56c4cebabfbdd3e358a77a88cebe6648324882a51fef5bfe43b897da54007d3c3f011d607c27b1722901b) [staticcall]
+    │   │   ├─ [3000] PRECOMPILES::ecrecover(0xfb252022ef1bd1175a1461e568c9413fb1c90001172c682267dd697c9817a479, 27, 115664755229089407323695836535077745218020682887380839798621627751492570985866, 54123031892630661679025568924589265054673262946525563945344722686458939777680) [staticcall]
+    │   │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7
+    │   │   ├─ [7300] UnderwriterKeyManager::isValidUnderwriter(0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 1) [staticcall]
+    │   │   │   └─ ← [Return] true
+    │   │   └─ ← [Return] 0xe05fcC23807536bEe418f142D19fa0d21BB0cfF7, 0xfb252022ef1bd1175a1461e568c9413fb1c90001172c682267dd697c9817a479
+    │   ├─ [4976] BlacklistToken::transfer(cds-buyer: [0x0b80281CE0CB3D8058cB636dB4739B28C1BaF134], 250000000000000000000 [2.5e20])
+    │   │   └─ ← [Revert] BLK: blacklisted
+    │   └─ ← [Revert] BLK: blacklisted
+    └─ ← [Revert] BLK: blacklisted
+
+Backtrace:
+  at BlacklistToken.transfer
+  at AgentCDSMarket.triggerBreach
+  at AuditPoCTest.test_POC_A11_blacklistedBuyerCannotBrickBreachPayout
+
+[FAIL: next call did not revert as expected] test_POC_A12_setGuardZeroAddressIsRefused() (gas: 1100491)
+Traces:
+  [1100491] AuditPoCTest::test_POC_A12_setGuardZeroAddressIsRefused()
+    ├─ [1067149] VM::deployCode("src/PrimeCreditVault.sol:PrimeCreditVault", 0x0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f)
+    │   ├─ [1034855] → new PrimeCreditVault@0xD6BbDE9174b1CdAa358d2Cf4D57D1a9F7178FBfF
+    │   │   └─ ← [Return] 4437 bytes of code
+    │   └─ ← [Return] PrimeCreditVault: [0xD6BbDE9174b1CdAa358d2Cf4D57D1a9F7178FBfF]
+    ├─ [0] VM::expectRevert(custom error 0xf4844814)
+    │   └─ ← [Return]
+    ├─ [26263] PrimeCreditVault::setGuard(0x0000000000000000000000000000000000000000)
+    │   └─ ← [Stop]
+    └─ ← [Revert] next call did not revert as expected
+
+Backtrace:
+  at AuditPoCTest.test_POC_A12_setGuardZeroAddressIsRefused
+
+[FAIL: risk cap changes must be timelocked: 10000 != 100] test_POC_A13_riskCapsApplyInstantly_noTimelock() (gas: 66359)
+Logs:
+  AUD-13: caps applied instantly (no timelock): 10000
+
+Traces:
+  [66359] AuditPoCTest::test_POC_A13_riskCapsApplyInstantly_noTimelock()
+    ├─ [45248] ParametricGuard::setRiskCaps(10000 [1e4], 10000 [1e4], 60)
+    │   ├─ [297] UnderwriterKeyManager::GUARDIAN_ROLE() [staticcall]
+    │   │   └─ ← [Return] 0x55435dd261a4b9b3364963f7738a7a662ad9c84396d64be3365284bb7f0a5041
+    │   ├─ [2829] UnderwriterKeyManager::hasRole(0x55435dd261a4b9b3364963f7738a7a662ad9c84396d64be3365284bb7f0a5041, AuditPoCTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496]) [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ emit RiskCapsSet(perTxBps: 10000 [1e4], rollingBps: 10000 [1e4], windowLength: 60)
+    │   └─ ← [Return]
+    ├─ [2792] ParametricGuard::payoutPerTxCapBps() [staticcall]
+    │   └─ ← [Return] 10000 [1e4]
+    ├─ [0] console::log("AUD-13: caps applied instantly (no timelock):", 10000 [1e4]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [2792] ParametricGuard::payoutPerTxCapBps() [staticcall]
+    │   └─ ← [Return] 10000 [1e4]
+    ├─ [0] VM::assertEq(10000 [1e4], 100, "risk cap changes must be timelocked") [staticcall]
+    │   └─ ← [Revert] risk cap changes must be timelocked: 10000 != 100
+    └─ ← [Revert] risk cap changes must be timelocked: 10000 != 100
+
+Backtrace:
+  at VM.assertEq
+  at AuditPoCTest.test_POC_A13_riskCapsApplyInstantly_noTimelock
+
+Suite result: FAILED. 0 passed; 13 failed; 0 skipped; finished in 3.93ms (4.80ms CPU time)
+
+Ran 1 test suite in 25.52ms (3.93ms CPU time): 0 tests passed, 13 failed, 0 skipped (13 total tests)
+
+Failing tests:
+Encountered 13 failing tests in test/AuditPoC.t.sol:AuditPoCTest
+[FAIL: next call did not revert as expected] test_POC_A01_unboundedAmountInDrainsAgentAllowance() (gas: 249591)
+[FAIL: next call did not revert as expected] test_POC_A02_instantMaturityGriefSeizesCollateral() (gas: 684153)
+[FAIL: next call did not revert as expected] test_POC_A03_maxMaturityEvasion() (gas: 683987)
+[FAIL: next call did not revert as expected] test_POC_A04_secondDrawExtendsDueAt() (gas: 809905)
+[FAIL: re-entrant repay must be reverted by the guard] test_POC_A05_hookTokenReentersRepay() (gas: 2834581)
+[FAIL: must credit the received (post-fee) amount: 100000000000000000000 != 99000000000000000000] test_POC_A06_feeOnTransferTokenLocksRedemption() (gas: 1713084)
+[FAIL: TVL must be accounting-based, not balanceOf-based: 5000000000000000000000000 != 0] test_POC_A07_tvlDonationSkewsPayoutCaps() (gas: 136726)
+[FAIL: next call did not revert as expected] test_POC_A08_registerSignerEpochRegression() (gas: 103573)
+[FAIL: next call did not revert as expected] test_POC_A09_sameTokenWashBatchIsRefused() (gas: 473050)
+[FAIL: next call did not revert as expected] test_POC_A10_zeroAmountLegBatchIsRefused() (gas: 1160148)
+[FAIL: BLK: blacklisted] test_POC_A11_blacklistedBuyerCannotBrickBreachPayout() (gas: 2020946)
+[FAIL: next call did not revert as expected] test_POC_A12_setGuardZeroAddressIsRefused() (gas: 1100491)
+[FAIL: risk cap changes must be timelocked: 10000 != 100] test_POC_A13_riskCapsApplyInstantly_noTimelock() (gas: 66359)
+
+Encountered a total of 13 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 13 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

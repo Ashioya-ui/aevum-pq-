@@ -1,0 +1,46 @@
+{
+  "network": "QDay Aevum Testnet",
+  "chainId": 44005,
+  "mode": "local-fork",
+  "rpcUrl": "http://127.0.0.1:8555",
+  "explorer": "https://explorer-test.qday.info",
+  "contracts": {
+    "token": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+    "keys": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+    "vault": "0x0165878A594ca255338adfa4d48449f69242Eb8F",
+    "guard": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853",
+    "seal": "0x9A676e781A523b5d0C0e43731313A708CB607508",
+    "pqVerifier": "0x610178dA211FEF7D417bC0e6FeD39F05609AD788",
+    "leg2": "0x3Aa5ebB10DC797CAC828524e59A333d0A371443c"
+  },
+  "pqRoot": "0xedea9773115045d5faa4a34caae721b88d155fdac794e2b7c2da725020fb7863",
+  "transactions": [
+    {
+      "hash": "0x3c1d2224599536e0f35022ae71667676da0ad20f9b52bc2e9192ca56964b0e36",
+      "url": "https://explorer-test.qday.info/tx/0x3c1d2224599536e0f35022ae71667676da0ad20f9b52bc2e9192ca56964b0e36"
+    },
+    {
+      "hash": "0xf9128bbaf0219618bd72e6b0c51256d6fbf04ace07d80bc7ed1ade65e64c7291",
+      "url": "https://explorer-test.qday.info/tx/0xf9128bbaf0219618bd72e6b0c51256d6fbf04ace07d80bc7ed1ade65e64c7291"
+    },
+    {
+      "hash": "0xc3fb7accc79ccfe183a317c203d1f8ad042fea595e0e5d9220de129217c953ad",
+      "url": "https://explorer-test.qday.info/tx/0xc3fb7accc79ccfe183a317c203d1f8ad042fea595e0e5d9220de129217c953ad"
+    },
+    {
+      "hash": "0x592bc59d831cc4be7c3c3e15100180a7eda321e67e308d07d7dd9d51a817ee21",
+      "url": "https://explorer-test.qday.info/tx/0x592bc59d831cc4be7c3c3e15100180a7eda321e67e308d07d7dd9d51a817ee21"
+    }
+  ],
+  "acts": {
+    "act1_pq_sealed_batches": 3,
+    "act2_downgrade_refused": true,
+    "act2_royalty_events": 3,
+    "act3_seal_digest": "0x3d0eb899cc9d108643e0717f919143ccd5c078f9682046c517e6dabdd0f9be28",
+    "act3_replay_refused": true
+  },
+  "checks": {
+    "passed": 47,
+    "failed": 0
+  }
+}

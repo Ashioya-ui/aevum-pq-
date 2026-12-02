@@ -1,0 +1,17 @@
+[package]
+name = "vg-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "VERIGROUND DeFi v0.1 — pure Rust core: formally verified Lorentz underwriter kernel (zero-allocation, zero-float hot path)"
+
+[dependencies]
+tiny-keccak.workspace = true
+secp256k1.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "verify_bench"
+harness = false

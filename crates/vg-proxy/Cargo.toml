@@ -1,0 +1,18 @@
+[package]
+name = "vg-proxy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "VERIGROUND DeFi v0.1 — JSON-RPC agent airlock and A2A dark-pool netting proxy"
+
+[dependencies]
+vg-core.workspace = true
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+secp256k1.workspace = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full", "test-util"] }
+tower = { version = "0.5", features = ["util"] }

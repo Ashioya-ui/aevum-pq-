@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veriground — The Machine Clearinghouse</title>
+<meta name="description" content="Formally grounded underwriting, A2A netting and geometric history sealing for autonomous on-chain agents. Live on Base Sepolia.">
+<style>
+:root{--bg:#0b1220;--bg2:#0f1a2e;--ink:#e8eef7;--dim:#8fa3bd;--gold:#c9a84c;--teal:#529286;--line:#1e2c44;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,1.6vw,17px)/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:70rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--line);padding:clamp(1.2rem,3vw,2rem) 0;position:sticky;top:0;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);z-index:5}
+header .wrap{display:flex;flex-wrap:wrap;gap:.8rem;align-items:baseline;justify-content:space-between}
+.brand{font-weight:700;letter-spacing:.04em;font-size:clamp(1.05rem,2.5vw,1.3rem)}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:clamp(.8rem,2vw,1.6rem);flex-wrap:wrap;font-size:.92rem}
+nav a{color:var(--dim)}
+nav a:hover{color:var(--gold)}
+.hero{padding:clamp(3rem,8vw,6rem) 0 clamp(2rem,5vw,4rem)}
+.hero .tag{font:600 clamp(.72rem,1.6vw,.85rem)/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--teal)}
+h1{font-size:clamp(1.9rem,5.4vw,3.6rem);line-height:1.08;margin:.9rem 0 1.1rem;max-width:22ch}
+h1 em{color:var(--gold);font-style:normal}
+.lede{color:var(--dim);max-width:62ch;font-size:clamp(1rem,2.2vw,1.18rem)}
+.pill{display:inline-block;margin-top:1.4rem;font:500 .8rem var(--mono);color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:.45rem .95rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));margin:2.5rem 0}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem 1.2rem}
+.card h3{font-size:1.02rem;margin-bottom:.4rem;color:var(--gold)}
+.card p{color:var(--dim);font-size:.93rem}
+section{padding:clamp(1.8rem,4vw,3rem) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.3rem,3vw,1.8rem);margin-bottom:1.1rem}
+h2 small{display:block;color:var(--teal);font:600 .72rem var(--mono);letter-spacing:.25em;text-transform:uppercase;margin-bottom:.5rem}
+ol.flow{counter-reset:step;list-style:none;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+ol.flow li{counter-increment:step;background:var(--bg2);border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.1rem 1rem 3.2rem;position:relative}
+ol.flow li::before{content:counter(step,decimal-leading-zero);position:absolute;left:1rem;top:1rem;font:700 .85rem var(--mono);color:var(--gold)}
+ol.flow li b{display:block;margin-bottom:.3rem}
+ol.flow li p{color:var(--dim);font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:clamp(.8rem,1.8vw,.95rem);display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.55rem .8rem;text-align:left;vertical-align:top}
+th{background:var(--bg2);color:var(--gold);font-weight:600;white-space:nowrap}
+td{color:var(--dim)}
+td code,th code{font:500 .92em var(--mono);color:var(--ink);word-break:break-all}
+.addr{font:500 .82em var(--mono);color:var(--teal);word-break:break-all}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+.note{color:var(--dim);font-size:.9rem;margin-top:1rem;border-left:3px solid var(--gold);padding:.6rem 1rem;background:var(--bg2);border-radius:0 .6rem .6rem 0}
+@media (max-width:640px){.addr{font-size:.78em}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">VERI<span>G</span>ROUND</div>
+  <nav>
+    <a href="#primitives">Primitives</a>
+    <a href="#walkthrough">Demo walkthrough</a>
+    <a href="#live">Live on testnet</a>
+    <a href="#seal">Geometric Seal</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="hero wrap">
+  <div class="tag">Machine Clearinghouse · v0.2 → QDay Aevum</div>
+  <h1>Underwriting, netting, <em>post-quantum sealing</em> and <em>geodesic clearing</em> for autonomous on-chain agents.</h1>
+  <p class="lede">One Lean-4-verified mathematical engine — the Lorentz solvency cone — powers a
+  formally grounded prime broker, an A2A dark pool with zero AMM, a parametric CDS market,
+  and the Geometric Seal. On QDay Aevum Testnet (chain 44005) it becomes the
+  <b>post-quantum execution &amp; economics layer for agentic tUSD8 payments</b>:
+  a pure-keccak256 WOTS+ (XMSS-Lite) verifier settles batches with genuine
+  hash-based PQ proofs today — zero precompiles — with an anti-downgrade
+  geometry that makes the PQ upgrade un-bypassable.</p>
+  <span class="pill">audited v0.2: 79/79 forge · 44/44 cargo · 45/45 e2e &nbsp;+&nbsp; Aevum PQ: 92/92 forge · 62/62 cargo · 47/47 3-act demo</span>
+</div>
+
+<section id="aevum"><div class="wrap">
+  <h2><small>QDay Aevum Testnet · chain 44005</small>The post-quantum execution layer</h2>
+  <div class="grid">
+    <div class="card"><h3>Real PQ today, zero precompiles</h3>
+      <p><code>PQHashVerifier.sol</code> — an exact XMSS-Lite (WOTS+, w=16, Merkle depth 10 =
+      1,024 one-time leaves per root) verifier in pure keccak256, byte-for-byte locked to the
+      Rust signer by a cross-language fixture. verifyAndConsume: <b>348,484 gas, constant</b>
+      (the Winternitz checksum pins the chain count). Strict one-time leaf bitmap +
+      anti-grief consumer scoping: replayed or front-run leaves revert
+      <code>PQLeafAlreadyUsed</code>.</p></div>
+    <div class="card"><h3>Stratified verification (S1/S2)</h3>
+      <p>Net <i>H</i> agent micro-payments into one tUSD8 batch sealed by ONE WOTS+
+      signature (S1 Rejector), backed by off-chain spot-check auditing (S2 Drift Bounty
+      Hunters) and dispute-only on-chain arbitration. The QDay roadmap swap
+      <code>ECDSA_ONLY → HYBRID_WOTS_PLUS → NATIVE_ML_DSA_65</code> runs through the
+      2-day governance timelock.</p></div>
+    <div class="card"><h3>Collapse Failure anti-downgrade lock</h3>
+      <p>The exact-integer <code>sa_{π/12}</code> trajectory geometry: stripping the Hybrid
+      PQ Attestor vertex breaks the self-approaching cone — the settlement is invalid
+      (<code>DowngradeCollapseViolation</code>). PQ upgrades cannot be bypassed, and the
+      geometry self-funds via the Topological Royalty.</p></div>
+    <div class="card"><h3>Topological Royalty (12 bps, unchanged)</h3>
+      <p>A royalty share (default 25% = 3 bps of notional, timelocked + capped at 50% of
+      the fee) is carved <b>out of</b> the existing netting spread — never added on top:
+      the total user spread stays 12 bps, fee-inclusive crossing stays exact, and even a
+      0.05 tUSD8 leg pays ≥1 raw unit to the attestor.</p></div>
+    <div class="card"><h3>Geodesic clearing telemetry</h3>
+      <p>Workspace-Diameter Θ(φ) (stable to 89.32°) alongside Endpoint Ψ(φ) detours,
+      Drift Liability <code>2·sin(ψ)·‖Δz‖</code>, and the cocircular committee bound
+      <code>⌊4π/(π−2φ)⌋</code> (≤4 at φ=0, ≤6 at 30°) — all exact integers, zero
+      floating-point consensus drift.</p></div>
+    <div class="card"><h3>Crash-safe one-time custody</h3>
+      <p>The WOTS+ master seed loads from a 0600 key file (group/world-readable refused);
+      the leaf cursor is persisted atomically <b>before</b> any signature is emitted, so a
+      process crash can never cause a one-time leaf reuse; boot aborts fail-closed at
+      1,024 leaves.</p></div>
+  </div>
+  <table>
+    <tr><th>Aevum 44005</th><th>Value</th></tr>
+    <tr><td>RPC</td><td><code>https://rpc-test.qday.info</code></td></tr>
+    <tr><td>Settlement token</td><td>official <code>tUSD8</code> <span class="addr">0x456569838f1d43009A91ebA4263147Afd7233483</span> (8 decimals, asserted at deploy)</td></tr>
+    <tr><td>Explorer</td><td><code>https://explorer-test.qday.info</code></td></tr>
+    <tr><td>Contracts</td><td>token · UnderwriterKeyManager · PrimeCreditVault · ParametricGuard · AgentCDSMarket · GeometricSeal · <b>PQHashVerifier</b> (record: <code>deploy/records/aevum_44005_latest.json</code>)</td></tr>
+    <tr><td>Deploy</td><td><code>bash deploy/deploy_aevum.sh</code> (fail-closed: real signer, real guardian, chain 44005, decimals==8)</td></tr>
+    <tr><td>3-act demo</td><td><code>python3 sim/live_e2e_aevum.py --live</code> · local: <code>--local-fork</code> (47/47, forks the real chain)</td></tr>
+  </table>
+  <p class="note">Act 1 — four agents' tUSD8 micro-payments settle through ONE real WOTS+
+  proof per batch (exact 12 bps, non-zero royalty). Act 2 — omitting the PQ attestor is
+  rejected by the geometry; the honest path settles and pays the Topological Royalty.
+  Act 3 — replayed batches/leaves revert; the GeometricSeal epoch anchors with
+  <code>anchorWithPQProof</code>. Proof record with explorer links:
+  <code>deploy/records/aevum_e2e_proof.json</code>.</p>
+</div></section>
+
+<section id="primitives"><div class="wrap">
+  <h2><small>What runs today</small>Four institutional primitives, one verified kernel</h2>
+  <div class="grid">
+    <div class="card"><h3>Prime credit vault</h3><p>Undercollateralized agent credit lines bounded by the Lorentz cone (≤ 5.0x), fee-first repayment into a first-loss junior tranche, TVL-capped payouts.</p></div>
+    <div class="card"><h3>A2A dark pool</h3><p>Opposing agent intents matched off-chain and settled atomically on-chain. 12 bps internal spread, zero AMM, zero MEV, one-shot batch digests.</p></div>
+    <div class="card"><h3>Agent CDS market</h3><p>Parametric protection on the certified slack parameter — full collateralization, monotone breach feeds from the underwriter oracle.</p></div>
+    <div class="card"><h3>Geometric Seal</h3><p>History digests embedded as φ-separated directions on S⁷ with a centroid commitment V_Seal — anchored and re-verified on-chain, bit-exact with the Rust sealer.</p></div>
+  </div>
+  <p class="note">Every acceptance decision is a kernel certificate (EIP-712, sub-10 µs verification);
+  every refusal is structured, logged and Merkle-audited. The airlock is bearer-gated and
+  fail-closed: no token, no entry.</p>
+</div></section>
+
+<section id="walkthrough"><div class="wrap">
+  <h2><small>End to end in eight steps</small>The demo walkthrough</h2>
+  <ol class="flow">
+    <li><b>Certify</b><p>Two agents submit opposing swap intents to the proxy airlock. The kernel runs the full Lorentz cone check and issues EIP-712 certificates.</p></li>
+    <li><b>Refuse</b><p>A cone-violating "slow-bleed" drift intent is refused, logged as structured JSONL, and audited into the compliance Merkle ledger.</p></li>
+    <li><b>Net</b><p>Opposing intents match off-chain: the 12 bps internal spread replaces the AMM, and a signed netted batch binds both intent digests.</p></li>
+    <li><b>Settle on-chain</b><p>settleNettedBatch verifies both certificates and the batch signature, advances both agents' state-root chains and transfers both legs atomically.</p></li>
+    <li><b>One-shot</b><p>Replaying the identical batch reverts — the digest is settled exactly once, and the state chain makes certificate replay impossible.</p></li>
+    <li><b>Prove compliance</b><p>The epoch Merkle root and inclusion proofs export from the proxy and verify on-chain against the anchored root (index-bound).</p></li>
+    <li><b>Seal the epoch</b><p>vg_epochSeal embeds the epoch's leaves as a φ-separated direction set on S⁷ and computes the centroid commitment V_Seal.</p></li>
+    <li><b>Anchor the seal</b><p>The on-chain verifier recomputes the entire embedding from the raw leaves — bit-for-bit — and anchors the digest for the epoch.</p></li>
+  </ol>
+  <p class="note">Reproduce it: <code>source deploy/live-keys.env &amp;&amp; python3 sim/live_e2e.py</code> —
+  the same flow, executed against the public Base Sepolia deployment.</p>
+</div></section>
+
+<section id="live"><div class="wrap">
+  <h2><small>Public Base Sepolia</small>Live deployment</h2>
+  <table>
+    <tr><th>Contract</th><th>Address</th></tr>
+    <tr><td>ParametricGuard <span style="color:var(--dim)">(EIP-712 verifying contract)</span></td><td><span class="addr">0xB81695Be9Ac7a26Ef774d087d5a13Db87F9F3958</span></td></tr>
+    <tr><td>PrimeCreditVault</td><td><span class="addr">0x17D96e1C410FE95D87E3dba036f22A47dA2c3702</span></td></tr>
+    <tr><td>UnderwriterKeyManager</td><td><span class="addr">0xfFE52a29270d54E84DA0E1E1a87549d389980212</span></td></tr>
+    <tr><td>AgentCDSMarket</td><td><span class="addr">0x423C5062D8813bA5A895911B701629964b01801d</span></td></tr>
+    <tr><td>VGUSD demo token</td><td><span class="addr">0x4C3aF3a42DA1eB2e585920f6Ffc1E95B37f80ec3</span></td></tr>
+    <tr><td>GeometricSeal verifier + anchored epoch seals</td><td><span class="addr">deployed by sim/live_e2e.py — see deploy/records/</span></td></tr>
+  </table>
+  <p class="note">Testnet demo: the settlement token is a demo asset and the guardian is a single
+  operator key. Before real money: independent audit, multisig guardian, KMS-held signer
+  (docs/DEPLOYMENT.md §5–6).</p>
+</div></section>
+
+<section id="seal"><div class="wrap">
+  <h2><small>The new primitive</small>The Geometric Seal</h2>
+  <div class="grid">
+    <div class="card"><h3>Rigidity</h3><p>Every pair of history directions must subtend ≥ 41.4°. History is not a list — it is a rigid packing on the sphere, bounded by the cap bound.</p></div>
+    <div class="card"><h3>The centroid V_Seal</h3><p>One vector commits to every coordinate of every direction. Replace one digest anywhere and the centroid moves — the seal breaks.</p></div>
+    <div class="card"><h3>On-chain bit-exactness</h3><p>The Solidity verifier recomputes the identical embedding (keccak expansion, greedy sign choice, truncating centroid) from raw digests — no trusted vectors in calldata.</p></div>
+    <div class="card"><h3>Fail-closed anchoring</h3><p>Only the underwriter signer (SEALER_ROLE) can anchor, and only seals that re-verify on-chain — a wrong digest, moved salt or forged centroid reverts.</p></div>
+  </div>
+  <p class="note">Rust sealer: <code>crates/vg-core/src/seal.rs</code> · On-chain verifier:
+  <code>contracts/src/GeometricSeal.sol</code> · Cross-layer lock:
+  <code>contracts/test/GeometricSealCrossLayer.t.sol</code> over a Rust-generated fixture.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  VERIGROUND DeFi v0.2 — machine clearinghouse edition. Testnet software, provided as-is;
+  not investment advice. Lean 4 kernel → Rust refinement → Solidity settlement, one
+  mathematical engine end to end.
+</div></footer>
+</body>
+</html>

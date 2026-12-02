@@ -1,0 +1,73 @@
+
+=== 0. Preflight & toolchains ===
+  [PASS] forge available at /home/z/my-project/.foundry/forge
+  [PASS] cast available at /home/z/my-project/.foundry/cast
+  [PASS] anvil available at /home/z/my-project/.foundry/anvil
+  [PASS] cargo available
+  [PASS] cargo build -p vg-proxy
+
+=== 1. Local Anvil (chainId 84532) ===
+  [PASS] anvil up, eth_chainId == 84532 (Base Sepolia id)
+
+=== 2. Deploy (forge script script/Deploy.s.sol) ===
+  [PASS] deployed token — 0x5FbDB2315678afecb367f032d93F642f64180aa3
+  [PASS] deployed keys — 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+  [PASS] deployed vault — 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+  [PASS] deployed guard — 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9
+  [PASS] deployed cds — 0x5FC8d32690cc91D4c39d9d3abcBD16989F875707
+  [PASS] deployed dev signer — 0x6b6c9a4194BeB86bCdA37C66996985D855b50D68
+  guard (EIP-712 verifyingContract): 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9
+  [PASS] deployed VGWETH (the second netting leg) — 0x2279B7A0a67DB372996a5FaB50D91eAA73d2eBe6
+  [PASS] derived 10 deterministic anvil accounts
+
+=== 3. Tranches, collateral, approvals ===
+  [PASS] vault TVL funded — 1,101,000 VGUSD
+
+=== 4. vg-proxy bound to the deployed guard ===
+  [PASS] proxy /health responds
+  [PASS] proxy chainId == 84532
+  [PASS] proxy verifyingContract == guard
+  [PASS] proxy dev signer registered on-chain at epoch 1 — signer 0x6b6c9a4194beb86bcda37c66996985d855b50d68
+
+=== 5. Category 2 — A2A dark pool netting (12 bps, zero AMM) ===
+  [PASS] intent A (VGWETH→VGUSD) certified by verify_tx
+  [PASS] intent B (VGUSD→VGWETH) certified by verify_tx
+  [PASS] off-chain cert digest == on-chain certDigest — 0x96dbcc45aed83c5a2e092f49579878f24c3bc934b7af29784340697fcf57c50d
+  [PASS] pair netted off-chain
+  [PASS] netting spread is 12 bps
+  [PASS] batch binds intent A's digest
+  [PASS] batch binds intent B's digest
+  [PASS] agent B received the netted VGWETH (zero AMM) — 9.994000
+  [PASS] agent A received the netted VGUSD — 9.994000
+  [PASS] feeTo captured both 12 bps legs — weth 0.006000 + usd 0.006000
+  [PASS] on-chain agentStateRoot[A] == batch.stateRootA
+  [PASS] on-chain agentNonce[A] advanced to 1
+  [PASS] batch digest is one-shot settled
+
+=== 6. Category 1 — prime credit draw + fee-first repayment ===
+  [PASS] credit intent certified
+  slackBps=9581 → maxLeverageBps=46718 (≤ 5.0x), feeBps=6
+  [PASS] undercollateralized draw paid out (collateral 1_000, draw 1_000) — 1,000 VGUSD
+  [PASS] debt = principal + feeBps·principal — 1000.6000
+  [PASS] repayment cleared the debt
+  [PASS] fee flowed to the junior (first-loss) tranche — +0.6000
+
+=== 7. Category 4 — agent-CDS on the slack parameter ===
+  [PASS] protection listed (fully collateralized)
+  [PASS] low-slack drift intent certified
+  [PASS] certified slack 975 bps < strike 9_900 bps — slackBps=975
+  [PASS] breach paid the buyer from the seller's full collateral — 250 VGUSD
+  [PASS] seller kept the premium — 2.5000
+
+=== 8. Category 3 — proof-of-control Merkle anchoring ===
+  [PASS] epoch proof exported (root + inclusion proof) — 2 leaves
+  [PASS] compliance leaf verifies on-chain against the anchored root
+  [PASS] wrong index does not verify (index-bound)
+  fail-closed refusal log exported (0 lines)
+
+==============================================================
+CLEARINGHOUSE VERIFICATION REPORT — 45/45 checks passed
+==============================================================
+ALL CHECKS PASSED — the machine clearinghouse is consistent
+(Lean 4 kernel bridge → Rust verify_tx → EIP-712 certificates →
+ on-chain settlement, all four primitives).

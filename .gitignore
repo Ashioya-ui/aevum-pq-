@@ -1,0 +1,30 @@
+# Rust build artifacts
+target/
+
+# Foundry build / broadcast / cache (deps under contracts/lib are tracked)
+contracts/out/
+contracts/broadcast/
+contracts/cache/
+contracts/.gas-snapshot
+
+# Lean build artifacts
+lean/.lake/
+
+# Demo + deploy scratch state (records under deploy/records/ are tracked)
+sim/.demo-home/
+sim/.demo-refusals.jsonl
+deploy/.foundry-home/
+deploy/.last-deploy.log
+deploy/proxy.env
+crates/vg-proxy/refusals.jsonl
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+deploy/live-keys.env
+deploy/live-state.json
+deploy/live-refusals.jsonl
+deploy/monitor.log
+deploy/.last-deploy.log
