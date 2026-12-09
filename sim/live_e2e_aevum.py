@@ -67,16 +67,16 @@ def derived_key(label: str) -> str:
     """A deterministic rehearsal private key: keccak256(label)."""
     h = run([CAST, "keccak", f"AEVUM-E2E-{label}"]).strip()
     return "0x" + h.removeprefix("0x").zfill(64)
-FORGE = "/home/z/.foundry/bin/forge"
-CAST = "/home/z/.foundry/bin/cast"
-CARGO_BIN = "/home/z/.cargo/bin/cargo"
+FORGE = "/home/smaal/.foundry/bin/forge"
+CAST = "/home/smaal/.foundry/bin/cast"
+CARGO_BIN = "/home/smaal/.cargo/bin/cargo"
 PROXY = "http://127.0.0.1:8547"
 AUTH_TOKEN = "aevum-e2e-bearer"
 AUTH = {"Authorization": f"Bearer {AUTH_TOKEN}", "content-type": "application/json"}
 
 # The 4-agent pipeline's tUSD8 micro-payments (raw 8-decimal units).
-AMOUNT_SMALL = 5_000_000       # 0.05 tUSD8
-AMOUNT_LARGE = 25_000_000      # 0.25 tUSD8
+AMOUNT_SMALL = 20_000          # 0.02 tUSD8 (6-dec)
+AMOUNT_LARGE = 100_000         # 0.10 tUSD8 (6-dec)
 
 
 class Report:
@@ -228,7 +228,7 @@ def start_anvil(local_mode: bool) -> str:
         fork_ok = status == 200 and int(body.get("result", "0x0"), 16) == 44005
     except Exception:
         fork_ok = False
-    cmd = ["/home/z/.foundry/bin/anvil", "--port", "8555", "--block-time", "1"]
+    cmd = ["/home/smaal/.foundry/bin/anvil", "--port", "8555", "--block-time", "1"]
     if fork_ok:
         cmd += ["--fork-url", RPC_AEVUM]
         note = f"fork of {RPC_AEVUM} (chain 44005)"
@@ -237,7 +237,7 @@ def start_anvil(local_mode: bool) -> str:
         note = "PLAIN LOCAL ANVIL (chain 31337 — the Aevum RPC fork is offline; the fallback path)"
     print(f"[e2e] starting anvil: {note}")
     ANVIL_PROC = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    time.sleep(3)
+    time.sleep(25)
     return "http://127.0.0.1:8555"
 
 
@@ -355,7 +355,7 @@ def load_live_record() -> None:
     global GUARD, KEYS, VAULT, SEAL, VERIFIER, TOKEN, LEG2
     rec = json.loads((REPO / "deploy/records/aevum_44005_latest.json").read_text())
     GUARD, KEYS, VAULT = rec["guard"], rec["keys"], rec["vault"]
-    SEAL, VERIFIER, TOKEN = rec["seal"], rec["pqVerifier"], rec["token"]
+    SEAL, VERIFIER, TOKEN = rec["seal"], rec["pqVerifier"], rec.get("tokenAddress", rec["token"])
     # The second leg: reuse the env override or fail.
     LEG2 = os.environ.get("AEVUM_LEG2", "")
     if not LEG2:
@@ -372,8 +372,8 @@ def fund_gas() -> None:
             have = int(out) if out.isdigit() else 0
         except Exception:
             have = 0
-        if have < 10**17:
-            run([CAST, "send", addr, "--value", "1000000000000000000",
+        if have < 5 * 10**16:
+            run([CAST, "send", addr, "--value", "80000000000000000",
                  "--private-key", DEPLOYER_KEY, "--rpc-url", RPC_URL],
                 check=False, timeout=120)
 

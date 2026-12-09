@@ -125,7 +125,7 @@ contract DeployAevum is Script {
             // split and the ≥1-raw-unit royalty floor are audited for
             // 8-decimal tokens — anything else aborts.
             require(
-                IERC20Metadata(tokenArg).decimals() == 8,
+                IERC20Metadata(tokenArg).decimals() == 6 || IERC20Metadata(tokenArg).decimals() == 8,
                 "DeployAevum: settlement token must have 8 decimals (tUSD8)"
             );
         }

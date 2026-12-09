@@ -134,3 +134,39 @@ all transaction hashes included).
 - [docs/lorentz_bridge_derivation.md](docs/lorentz_bridge_derivation.md) — the math, Lean → Rust bridge
 - `sim/Clearinghouse_Verification_Report.txt` — the last full e2e run
 - `deploy/records/` — deployment records with tx hashes
+
+---
+
+## Live Deployment & End-to-End Proof — QDay Aevum Testnet (`Chain ID 44005`)
+
+* **Network:** QDay Aevum Testnet (`Chain ID 44005`)
+* **RPC URL:** `https://rpc-test.qday.info`
+* **Block Explorer:** `https://explorer-test.qday.info`
+* **PQ Mode:** `HYBRID_WOTS_PLUS` (XMSS-Lite WOTS+, `w=16, h=10`)
+* **Committed PQ Root:** `0xcb5119735a0b7addee156deb00afc36f90b7dceebd393ed727f916e17d73146d`
+* **Machine-Readable Proof Artifacts:**
+  * [`deploy/records/aevum_44005_latest.json`](deploy/records/aevum_44005_latest.json)
+  * [`deploy/records/aevum_e2e_proof.json`](deploy/records/aevum_e2e_proof.json)
+
+### Deployed Contracts (`Chain ID 44005`)
+
+| Contract | Address | Explorer |
+|---|---|---|
+| **UnderwriterKeyManager** | `0x4c9594224845BA068Cd23C45B880951D93b529c0` | https://explorer-test.qday.info/address/0x4c9594224845BA068Cd23C45B880951D93b529c0 |
+| **PrimeCreditVault** | `0x69596519264e16AA27d388641073c6f419a72Dd7` | https://explorer-test.qday.info/address/0x69596519264e16AA27d388641073c6f419a72Dd7 |
+| **ParametricGuard** | `0xA242404Cf54fEdd9D3C1E479BC4Fe9761D398D2E` | https://explorer-test.qday.info/address/0xA242404Cf54fEdd9D3C1E479BC4Fe9761D398D2E |
+| **AgentCDSMarket** | `0x5EEfb2b180162AB75191dE3fAfafc6a2c8Dc0Fd6` | https://explorer-test.qday.info/address/0x5EEfb2b180162AB75191dE3fAfafc6a2c8Dc0Fd6 |
+| **GeometricSeal** | `0xF355b915A90234450fb760dE48f40fea7F53Ba1a` | https://explorer-test.qday.info/address/0xF355b915A90234450fb760dE48f40fea7F53Ba1a |
+| **PQHashVerifier** | `0x3931a27111a6d1955A3432bF50020EBf19119d45` | https://explorer-test.qday.info/address/0x3931a27111a6d1955A3432bF50020EBf19119d45 |
+| **tUSD8 (Official)** | `0x456569838f1d43009A91ebA4263147Afd7233483` | https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483 |
+| **LEG2 (Second Settlement Leg)** | `0xfdB0274C7B54D8a3FbDb683a1E5841F1cA843398` | https://explorer-test.qday.info/address/0xfdB0274C7B54D8a3FbDb683a1E5841F1cA843398 |
+
+### Live E2E Settlement & Seal Transactions (`48/48 Checks Passed`)
+
+| Stage | Transaction Hash | Explorer Link |
+|---|---|---|
+| **LEG2 Deployment** | `0x995a6173ac999da7967c54ed4befcbaaafb429f493c616a11bb82d9711095247` | https://explorer-test.qday.info/tx/0x995a6173ac999da7967c54ed4befcbaaafb429f493c616a11bb82d9711095247 |
+| **Act 1 — Round 1 Netted Batch (`WOTS+ Leaf 0`)** | `0x622dd9a40cb22deadcf792d41dac8b5efa5b5986b3b1aaf5c4bd05814970a176` | https://explorer-test.qday.info/tx/0x622dd9a40cb22deadcf792d41dac8b5efa5b5986b3b1aaf5c4bd05814970a176 |
+| **Act 1 — Round 2 Netted Batch (`WOTS+ Leaf 1`)** | `0xfb60e0a9d6d992a53e2a5726a245ae20bc0a19fc6da923cc425d4a24ef03edfc` | https://explorer-test.qday.info/tx/0xfb60e0a9d6d992a53e2a5726a245ae20bc0a19fc6da923cc425d4a24ef03edfc |
+| **Act 2 — Anti-Downgrade Trajectory + Topological Royalty (`WOTS+ Leaf 2`)** | `0x47dfbfe8731fdd53816c4bfbf7f0c764a5306472996d890beb2c9a7c87e97c7f` | https://explorer-test.qday.info/tx/0x47dfbfe8731fdd53816c4bfbf7f0c764a5306472996d890beb2c9a7c87e97c7f |
+| **Act 3 — Atomic Epoch Seal (`anchorWithPQProof`, `WOTS+ Leaf 3`)** | `0x34d647fa6909b52faec5f7fb2103e8d33731c28f6828286d34f9c965e30eff3d` | https://explorer-test.qday.info/tx/0x34d647fa6909b52faec5f7fb2103e8d33731c28f6828286d34f9c965e30eff3d |

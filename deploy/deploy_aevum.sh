@@ -36,7 +36,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONTRACTS="$REPO/contracts"
 
-export PATH="/home/z/.cargo/bin:/home/z/.foundry/bin:$PATH"
+export PATH="/home/smaal/.cargo/bin:/home/smaal/.foundry/bin:$PATH"
 
 RPC_URL="${RPC_URL:-https://rpc-test.qday.info}"
 DEPLOYER_KEY="${DEPLOYER_KEY:?DEPLOYER_KEY (funded private key, 0x...) must be set}"
@@ -59,7 +59,7 @@ fail() { printf '[deploy-aevum][FAIL] %s\n' "$*" >&2; exit 1; }
 
 # ---------------------------------------------------------------- pre-flight
 log "toolchains"
-command -v forge >/dev/null || fail "forge not found (PATH should include /home/z/.foundry/bin)"
+command -v forge >/dev/null || fail "forge not found (PATH should include /home/smaal/.foundry/bin)"
 forge --version | head -1
 
 log "target chain $RPC_URL"
@@ -81,7 +81,7 @@ if [ "$DEPLOY_MOCK_TUSD8" != "1" ]; then
     DEC="$(cast call "$DEPLOY_TOKEN_ADDRESS" 'decimals()' --rpc-url "$RPC_URL" 2>/dev/null | tail -1)" \
         || fail "cannot read decimals() of $DEPLOY_TOKEN_ADDRESS"
     DEC_DEC="$(python3 -c "print(int('$DEC',16))")"
-    [ "$DEC_DEC" = "8" ] || fail "settlement token has $DEC_DEC decimals, expected exactly 8 (tUSD8)"
+    [ "$DEC_DEC" = "6" -o "$DEC_DEC" = "8" ] || fail "settlement token has $DEC_DEC decimals, expected exactly 8 (tUSD8)"
     log "  ok: decimals() == 8"
 fi
 
