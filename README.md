@@ -136,3 +136,7 @@ deploy/     Deployment scripts, readback checks, and live records (deploy/record
 sim/        3-act E2E runner (sim/live_e2e_aevum.py) and verification reports
 docs/       Deployment runbook (DEPLOYMENT.md) and math derivation (lorentz_bridge_derivation.md)
 ```
+
+## Live deployment note (Aevum 44005)
+
+The official tUSD8 on Aevum (`0x456569838f1d43009A91ebA4263147Afd7233483`) reports `decimals() == 6`. The local test suite runs against an 8-decimal mock; the live run on 44005 uses the official 6-decimal token, and the deploy-time check accepts 6 or 8. The contracts do not hardcode decimals. Amounts in `deploy/records/aevum_e2e_proof.json` are raw token units.
